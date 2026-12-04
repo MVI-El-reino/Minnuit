@@ -191,6 +191,7 @@ function inicializarTienda() {
     actualizarConfiguradorCupcakes();
     actualizarOpcionesTamanoPastel();
     inicializarBannerPWA();
+    verificarEstadoAppFooter();
     
 
     // Eliminar la pantalla de bienvenida del DOM cuando termine su animación
@@ -1770,3 +1771,53 @@ function ocultarBannerPWA() {
     if (banner) banner.style.display = 'none';
     sessionStorage.setItem('minuit_pwa_cerrado', '1');
 }
+
+// ==========================================
+// MINI ÍCONO DE INSTALACIÓN EN FOOTER
+// ==========================================
+let promptInstalacionFooter = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    promptInstalacionFooter = e;
+});
+
+window.addEventListener('appinstalled', () => {
+    const contenedor = document.getElementById('contenedor-app-footer');
+    if (contenedor) contenedor.style.display = 'none';
+    promptInstalacionFooter = null;
+});
+
+function verificarEstadoAppFooter() {
+    const yaInstalada = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (yaInstalada) {
+        const contenedor = document.getElementById('contenedor-app-footer');
+        if (contenedor) contenedor.style.display = 'none';
+    }
+}
+
+async function instalarDesdeFooter() {
+    // 1. Android / Chrome con instalación directa disponible
+    if (promptInstalacionFooter) {
+        promptInstalacionFooter.prompt();
+        const { outcome } = await promptInstalacionFooter.userChoice;
+        if (outcome === 'accepted') {
+            const contenedor = document.getElementById('contenedor-app-footer');
+            if (contenedor) contenedor.style.display = 'none';
+        }
+        promptInstalacionFooter = null;
+        return;
+    }
+
+    // 2. iPhone / iPad (Safari)
+    const esIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    if (esIOS) {
+        alert('📲 Para instalar la App en iPhone:\n\n1. Toca el botón Compartir (el cuadro con flecha hacia arriba ⬆️) en la barra inferior.\n2. Desliza hacia abajo y selecciona "Agregar a inicio".');
+        return;
+    }
+
+    // 3. Otros navegadores móviles
+    alert('📲 Para instalar la App:\n\nToca el menú del navegador (⋮) en la esquina superior derecha y elige "Instalar aplicación" o "Agregar a la pantalla principal".');
+}
+
+
