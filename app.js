@@ -190,6 +190,8 @@ function inicializarTienda() {
     actualizarConfiguradorBases(); 
     actualizarConfiguradorCupcakes();
     actualizarOpcionesTamanoPastel();
+    inicializarBannerPWA();
+    
 
     // Eliminar la pantalla de bienvenida del DOM cuando termine su animación
     setTimeout(() => {
@@ -1710,4 +1712,61 @@ function abrirWhatsAppYLimpiar(textoWhatsApp) {
         ocultarCarga(); // Apagamos el loader
         window.location.href = linkWhatsApp; // Abrimos WhatsApp
     }, 2000);
+}
+// ==========================================
+// DETECCIÓN E INSTALACIÓN DE APP (PWA)
+// ==========================================
+let eventoInstalacionAndroid = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    eventoInstalacionAndroid = e;
+    mostrarBannerPWA('android');
+});
+
+function inicializarBannerPWA() {
+    // 1. Verificar si YA está abierta como App instalada (iOS o Android)
+    const yaInstalada = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const usuarioLaCerro = sessionStorage.getItem('minuit_pwa_cerrado');
+
+    if (yaInstalada || usuarioLaCerro) return;
+
+    // 2. Detectar si es iPhone / iPad
+    const esIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    if (esIOS) {
+        mostrarBannerPWA('ios');
+    }
+}
+
+function mostrarBannerPWA(sistema) {
+    const banner = document.getElementById('banner-pwa');
+    const texto = document.getElementById('texto-banner-pwa');
+    const boton = document.getElementById('btn-instalar-pwa');
+    if (!banner || !texto || !boton) return;
+
+    if (sistema === 'ios') {
+        texto.innerHTML = 'Guarda <strong>Minuit</strong> en tu inicio para acceso directo.';
+        boton.innerText = '¿Cómo?';
+        boton.onclick = () => {
+            alert('📲 Para instalar en iPhone:\n\n1. Toca el botón Compartir (el cuadro con flecha hacia arriba ⬆️) en la barra inferior de Safari.\n2. Desliza hacia abajo y elige "Agregar a inicio".');
+        };
+    } else {
+        texto.innerHTML = 'Instala la App de <strong>Minuit</strong> en tu pantalla de inicio.';
+        boton.innerText = 'Instalar';
+        boton.onclick = async () => {
+            if (!eventoInstalacionAndroid) return;
+            eventoInstalacionAndroid.prompt();
+            const { outcome } = await eventoInstalacionAndroid.userChoice;
+            if (outcome === 'accepted') ocultarBannerPWA();
+            eventoInstalacionAndroid = null;
+        };
+    }
+
+    banner.style.display = 'flex';
+}
+
+function ocultarBannerPWA() {
+    const banner = document.getElementById('banner-pwa');
+    if (banner) banner.style.display = 'none';
+    sessionStorage.setItem('minuit_pwa_cerrado', '1');
 }
