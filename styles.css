@@ -1186,7 +1186,7 @@ body { padding-bottom: 100px; }
 .relleno-cora-pantone {
     width: 100%;
     height: 100%;
-    background-color: #F2B2C2;
+    background-color: #ffb8d2; /* Rosa brillante igual al banner */
     -webkit-mask: url("cora.png") no-repeat center / contain;
     mask: url("cora.png") no-repeat center / contain;
 }
@@ -1226,7 +1226,7 @@ body { padding-bottom: 100px; }
 .splash-letras {
     width: 250px;
     height: 115px;
-    background-color: #F2B2C2; /* Pantone 495 U */
+    background-color: #ffb8d2; /* Rosa brillante igual al banner */
     -webkit-mask: url("miniut.png") no-repeat center / contain;
     mask: url("miniut.png") no-repeat center / contain;
     clip-path: inset(0 100% 0 0);
@@ -1253,6 +1253,63 @@ body { padding-bottom: 100px; }
         visibility: hidden;
         pointer-events: none;
     }
+}
+
+/* =========================================================
+   3. BANNER SUTIL DE INSTALACIÓN (ANDROID E IPHONE)
+   ========================================================= */
+.banner-instalar-pwa {
+    display: none; /* Se activa por JS solo si NO está instalada */
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    max-width: 570px;
+    margin: 0 auto 15px auto;
+    padding: 10px 14px;
+    background: #ffffff;
+    border: 1px solid #f8dce5;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(255, 166, 201, 0.15);
+    font-size: 0.8rem;
+    color: #4a3b40;
+}
+
+.banner-instalar-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    line-height: 1.25;
+}
+
+.banner-instalar-info img {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.btn-instalar-accion {
+    background: linear-gradient(135deg, #FFA6C9 0%, #ffbbd5 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 10px -3px rgba(255, 166, 201, 0.6);
+}
+
+.btn-cerrar-instalar {
+    background: none;
+    border: none;
+    color: #9e7f8a;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0 4px;
 }
 
 /* =========================================================
