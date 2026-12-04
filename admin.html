@@ -3,116 +3,1204 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de Administración - Minuit</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
+    <title>Taller & Administración · Minuit Letters Design</title>
+    <link rel="icon" type="image/png" href="icon_min.png?v=4">
+    <meta name="theme-color" content="#ffb8d2">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <!-- Firebase SDK (Versión 8 Compat) -->
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
-    
+
     <style>
         :root {
-            --rosa-principal: #e87b9e;
+            --rosa-brillante: #ffb8d2;
+            --rosa-acento: #FFA6C9;
+            --rosa-fuerte: #e87b9e;
+            --rosa-gradiente: linear-gradient(135deg, #FFA6C9 0%, #ffb8d2 100%);
+            --rosa-medio: #fadbe4;
             --rosa-claro: #fdf0f4;
+            --rosa-superficie: #fff9fb;
+            --borde-suave: #f5dce4;
+            --borde-activo: #f2a9c2;
             --texto-oscuro: #4a3b40;
+            --texto-secundario: #8f727c;
+            --texto-suave: #b398a1;
             --blanco: #ffffff;
+            --sombra-panel: 0 20px 50px -15px rgba(232, 123, 158, 0.16);
+            --sombra-card: 0 6px 20px -6px rgba(232, 123, 158, 0.14);
+            --sombra-flotante: 0 14px 30px -8px rgba(74, 59, 64, 0.16);
+            --radio-xl: 22px;
+            --radio-lg: 16px;
+            --radio-md: 12px;
+            --radio-pill: 999px;
         }
-        body { font-family: 'Poppins', sans-serif; background: var(--rosa-claro); margin: 0; padding: 20px; color: var(--texto-oscuro); }
-        .dashboard { max-width: 1200px; margin: 0 auto; background: var(--blanco); padding: 30px; border-radius: 16px; box-shadow: 0 8px 25px rgba(232, 123, 158, 0.15); }
-        
-        /* Cabecera */
-        .header-admin { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; border-bottom: 2px solid var(--rosa-claro); padding-bottom: 20px; margin-bottom: 20px; }
-        h1 { color: var(--rosa-principal); margin: 0; font-size: 1.8rem; }
-        
-        /* Tarjetas de Estadísticas */
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 25px; }
-        .stat-card { background: var(--rosa-claro); padding: 20px; border-radius: 12px; border-left: 5px solid var(--rosa-principal); }
-        .stat-card h3 { margin: 0; font-size: 0.85rem; color: #7a656d; text-transform: uppercase; }
-        .stat-card p { margin: 8px 0 0 0; font-size: 1.5rem; font-weight: 700; color: var(--texto-oscuro); }
 
-        /* Controles y Filtros */
-        .controles-barra { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 20px; }
-        .buscador { padding: 10px 15px; border: 1px solid #d1b3bd; border-radius: 8px; width: 280px; font-size: 0.9rem; outline: none; }
-        .filtros-estado { display: flex; gap: 8px; flex-wrap: wrap; }
-        .btn-filtro { background: var(--blanco); border: 1px solid var(--rosa-principal); color: var(--rosa-principal); padding: 6px 14px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: 0.2s; }
-        .btn-filtro.active, .btn-filtro:hover { background: var(--rosa-principal); color: var(--blanco); }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-        /* Tabla de Pedidos */
-        .table-responsive { width: 100%; overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; text-align: left; }
-        th, td { padding: 14px; border-bottom: 1px solid #f3e1e7; font-size: 0.9rem; }
-        th { background-color: var(--rosa-claro); color: var(--texto-oscuro); font-weight: 600; }
-        
-        /* Selectores de Estado */
-        .select-estado { padding: 6px 10px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; border: 1px solid #ccc; cursor: pointer; }
-        .est-Pendiente { background: #fff3cd; color: #856404; }
-        .est-Produccion { background: #cce5ff; color: #004085; }
-        .est-Listo { background: #d4edda; color: #155724; }
-        .est-Entregado { background: #e2e3e5; color: #383d41; }
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--rosa-claro);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ecc3d1;
+            border-radius: var(--radio-pill);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--rosa-fuerte);
+        }
 
-        /* Botones de Archivos */
-        .btn-archivo { display: inline-block; background: var(--rosa-principal); color: white; padding: 5px 10px; text-decoration: none; border-radius: 6px; font-size: 0.75rem; margin-top: 4px; font-weight: 600; }
-        .btn-archivo.pdf { background: #6c757d; }
-        .btn-archivo:hover { opacity: 0.85; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--rosa-claro);
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(255, 184, 210, 0.28) 0%, transparent 38%),
+                radial-gradient(circle at 88% 90%, rgba(255, 166, 201, 0.22) 0%, transparent 40%);
+            color: var(--texto-oscuro);
+            min-height: 100vh;
+            padding: 28px 20px 60px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .contenedor-admin {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        /* =========================================================
+           CABECERA EDITORIAL SIMÉTRICA
+           ========================================================= */
+        .header-admin {
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: var(--radio-xl);
+            padding: 22px 32px;
+            margin-bottom: 24px;
+            box-shadow: var(--sombra-panel);
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-izq {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .badge-taller {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--rosa-claro);
+            border: 1px solid var(--borde-suave);
+            color: var(--texto-oscuro);
+            padding: 7px 14px;
+            border-radius: var(--radio-pill);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .punto-vivo {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #48bb78;
+            box-shadow: 0 0 0 4px rgba(72, 187, 120, 0.18);
+            animation: pulsoVivo 2.2s infinite;
+        }
+
+        @keyframes pulsoVivo {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.18); opacity: 0.75; }
+        }
+
+        .header-centro {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .marca-logo-mask {
+            width: 175px;
+            height: 62px;
+            background: var(--rosa-gradiente);
+            -webkit-mask: url("miniut.png") no-repeat center / contain;
+            mask: url("miniut.png") no-repeat center / contain;
+        }
+
+        .marca-subtitulo {
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--texto-secundario);
+            margin-top: 2px;
+        }
+
+        .header-der {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .fecha-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--rosa-superficie);
+            border: 1px solid var(--borde-suave);
+            padding: 8px 16px;
+            border-radius: var(--radio-pill);
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--texto-secundario);
+            text-transform: capitalize;
+        }
+
+        .btn-ir-tienda {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--blanco);
+            border: 1.5px solid var(--borde-activo);
+            color: var(--rosa-fuerte);
+            padding: 8px 16px;
+            border-radius: var(--radio-pill);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .btn-ir-tienda:hover {
+            background: var(--rosa-gradiente);
+            border-color: transparent;
+            color: var(--blanco);
+            box-shadow: 0 6px 16px -4px rgba(255, 166, 201, 0.55);
+            transform: translateY(-1px);
+        }
+
+        /* =========================================================
+           TARJETAS DE ESTADÍSTICAS (4 COLUMNAS SIMÉTRICAS)
+           ========================================================= */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: var(--radio-lg);
+            padding: 22px 24px;
+            box-shadow: var(--sombra-card);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--rosa-gradiente);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px -8px rgba(232, 123, 158, 0.22);
+        }
+
+        .stat-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--texto-secundario);
+        }
+
+        .stat-valor {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--texto-oscuro);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.15;
+            white-space: nowrap;
+        }
+
+        .stat-icono {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: var(--rosa-claro);
+            border: 1px solid var(--borde-suave);
+            color: var(--rosa-fuerte);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .cora-mini-mask {
+            width: 22px;
+            height: 20px;
+            background-color: var(--rosa-fuerte);
+            -webkit-mask: url("cora.png") no-repeat center / contain;
+            mask: url("cora.png") no-repeat center / contain;
+        }
+
+        /* =========================================================
+           CONTENEDOR PRINCIPAL DE PEDIDOS
+           ========================================================= */
+        .panel-pedidos {
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: var(--radio-xl);
+            padding: 28px;
+            box-shadow: var(--sombra-panel);
+        }
+
+        /* Barra de herramientas perfectamente alineada (44px de alto) */
+        .controles-barra {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--borde-suave);
+        }
+
+        .buscador-wrapper {
+            position: relative;
+            width: 330px;
+            max-width: 100%;
+            height: 44px;
+        }
+
+        .buscador-icono {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--texto-suave);
+            pointer-events: none;
+            display: flex;
+        }
+
+        .buscador {
+            width: 100%;
+            height: 44px;
+            padding: 0 38px 0 42px;
+            background: var(--rosa-superficie);
+            border: 1.5px solid var(--borde-suave);
+            border-radius: var(--radio-pill);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            color: var(--texto-oscuro);
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .buscador::placeholder {
+            color: var(--texto-suave);
+        }
+
+        .buscador:focus {
+            background: var(--blanco);
+            border-color: var(--rosa-acento);
+            box-shadow: 0 0 0 4px rgba(255, 166, 201, 0.18);
+        }
+
+        .btn-limpiar-busqueda {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--rosa-medio);
+            border: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            color: var(--texto-oscuro);
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .filtros-estado {
+            display: flex;
+            align-items: center;
+            background: var(--rosa-superficie);
+            border: 1px solid var(--borde-suave);
+            padding: 4px;
+            border-radius: var(--radio-pill);
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .btn-filtro {
+            height: 34px;
+            padding: 0 16px;
+            border: none;
+            background: transparent;
+            color: var(--texto-secundario);
+            border-radius: var(--radio-pill);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.25s ease;
+        }
+
+        .btn-filtro:hover {
+            color: var(--texto-oscuro);
+        }
+
+        .btn-filtro.active {
+            background: var(--rosa-gradiente);
+            color: var(--blanco);
+            box-shadow: 0 4px 12px -2px rgba(255, 166, 201, 0.55);
+        }
+
+        .contador-tab {
+            font-size: 0.7rem;
+            padding: 1px 7px;
+            border-radius: var(--radio-pill);
+            background: rgba(74, 59, 64, 0.08);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .btn-filtro.active .contador-tab {
+            background: rgba(255, 255, 255, 0.28);
+            color: var(--blanco);
+        }
+
+        /* =========================================================
+           TABLA DE PEDIDOS
+           ========================================================= */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: visible;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            text-align: left;
+        }
+
+        thead th {
+            background: var(--rosa-claro);
+            color: var(--texto-secundario);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 14px 16px;
+            border-top: 1px solid var(--borde-suave);
+            border-bottom: 1px solid var(--borde-suave);
+            white-space: nowrap;
+        }
+
+        thead th:first-child {
+            border-left: 1px solid var(--borde-suave);
+            border-top-left-radius: var(--radio-md);
+            border-bottom-left-radius: var(--radio-md);
+        }
+
+        thead th:last-child {
+            border-right: 1px solid var(--borde-suave);
+            border-top-right-radius: var(--radio-md);
+            border-bottom-right-radius: var(--radio-md);
+            text-align: right;
+        }
+
+        tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background-color: var(--rosa-superficie);
+        }
+
+        tbody td {
+            padding: 16px;
+            border-bottom: 1px solid var(--borde-suave);
+            font-size: 0.88rem;
+            vertical-align: middle;
+        }
+
+        tbody td:last-child {
+            text-align: right;
+        }
+
+        .ticket-badge {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--texto-oscuro);
+            background: var(--rosa-claro);
+            border: 1px solid var(--borde-suave);
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 4px;
+        }
+
+        .fecha-sub {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--texto-secundario);
+        }
+
+        .cliente-nombre {
+            font-weight: 600;
+            color: var(--texto-oscuro);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .cliente-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            color: var(--texto-secundario);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .total-celda {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--texto-oscuro);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .entrega-tag {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--texto-secundario);
+            margin-top: 2px;
+        }
+
+        /* =========================================================
+           SELECTOR DE ESTATUS 100% PERSONALIZADO (CERO NATIVO)
+           ========================================================= */
+        .dropdown-estatus {
+            position: relative;
+            display: inline-block;
+            min-width: 154px;
+        }
+
+        .btn-estatus-actual {
+            width: 100%;
+            height: 36px;
+            padding: 0 14px;
+            border-radius: var(--radio-pill);
+            border: 1.5px solid transparent;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-estatus-actual:hover {
+            transform: translateY(-1px);
+            filter: brightness(0.98);
+        }
+
+        .estatus-izquierda {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .dot-estatus {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Paleta armónica Minuit para cada estado */
+        .est-Pendiente {
+            background: #fff6e5;
+            border-color: #f6dfad;
+            color: #9c6b19;
+        }
+        .est-Pendiente .dot-estatus { background: #e6a23c; }
+
+        .est-EnProducción {
+            background: #fdf0f6;
+            border-color: #f5c2d7;
+            color: #b8426c;
+        }
+        .est-EnProducción .dot-estatus { background: #e87b9e; }
+
+        .est-Listo {
+            background: #eef9f2;
+            border-color: #bfe6ce;
+            color: #247548;
+        }
+        .est-Listo .dot-estatus { background: #38a169; }
+
+        .est-Entregado {
+            background: #f4f1f3;
+            border-color: #dfd6db;
+            color: #6b5b61;
+        }
+        .est-Entregado .dot-estatus { background: #9e8c93; }
+
+        .menu-estatus-opciones {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            width: 175px;
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: var(--radio-md);
+            box-shadow: var(--sombra-flotante);
+            padding: 6px;
+            z-index: 200;
+            display: none;
+            flex-direction: column;
+            gap: 3px;
+            animation: fadeMenu 0.18s ease-out;
+        }
+
+        .dropdown-estatus.abierto .menu-estatus-opciones {
+            display: flex;
+        }
+
+        @keyframes fadeMenu {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .opcion-estatus {
+            width: 100%;
+            padding: 8px 10px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--texto-oscuro);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-align: left;
+            transition: background 0.15s ease;
+        }
+
+        .opcion-estatus:hover {
+            background: var(--rosa-claro);
+        }
+
+        .opcion-estatus.seleccionada {
+            background: var(--rosa-claro);
+            font-weight: 700;
+            color: var(--rosa-fuerte);
+        }
+
+        /* =========================================================
+           BOTONES DE ARCHIVOS Y ACCIONES (SIMÉTRICOS)
+           ========================================================= */
+        .grupo-archivos {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .btn-archivo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 31px;
+            padding: 0 12px;
+            border-radius: 8px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .btn-archivo.pdf {
+            background: var(--rosa-claro);
+            color: var(--texto-oscuro);
+            border: 1px solid var(--borde-suave);
+        }
+
+        .btn-archivo.pdf:hover {
+            background: var(--rosa-medio);
+        }
+
+        .btn-archivo.logo-ok {
+            background: var(--rosa-gradiente);
+            color: var(--blanco);
+            box-shadow: 0 3px 10px -2px rgba(255, 166, 201, 0.55);
+        }
+
+        .btn-archivo.logo-warn {
+            background: #fff5f7;
+            color: #c5305c;
+            border: 1px solid #f7b8cb;
+        }
+
+        .btn-archivo:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-detalle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 14px;
+            background: var(--blanco);
+            border: 1.5px solid var(--borde-suave);
+            border-radius: var(--radio-pill);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--texto-oscuro);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-detalle:hover {
+            border-color: var(--rosa-fuerte);
+            color: var(--rosa-fuerte);
+            background: var(--rosa-superficie);
+        }
+
+        /* =========================================================
+           ESTADOS DE CARGA Y VACÍO CON IDENTIDAD MINUIT
+           ========================================================= */
+        .estado-tabla-box {
+            padding: 55px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .cora-latido {
+            width: 44px;
+            height: 40px;
+            background: var(--rosa-gradiente);
+            -webkit-mask: url("cora.png") no-repeat center / contain;
+            mask: url("cora.png") no-repeat center / contain;
+            animation: latirCora 1.3s ease-in-out infinite;
+        }
+
+        @keyframes latirCora {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.16); opacity: 1; }
+        }
+
+        .estado-titulo {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--texto-oscuro);
+        }
+
+        .estado-sub {
+            font-size: 0.82rem;
+            color: var(--texto-secundario);
+        }
+
+        /* =========================================================
+           MODAL DE DETALLE DEL PEDIDO
+           ========================================================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(74, 59, 64, 0.45);
+            backdrop-filter: blur(5px);
+            z-index: 900;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.activo {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: var(--radio-xl);
+            width: 100%;
+            max-width: 560px;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 60px -15px rgba(74, 59, 64, 0.28);
+            animation: modalEntrada 0.25s ease-out;
+        }
+
+        @keyframes modalEntrada {
+            from { opacity: 0; transform: scale(0.96) translateY(12px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-header {
+            padding: 22px 26px;
+            border-bottom: 1px solid var(--borde-suave);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header-izq {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-titulo {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--texto-oscuro);
+        }
+
+        .btn-cerrar-modal {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--borde-suave);
+            background: var(--rosa-superficie);
+            color: var(--texto-secundario);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn-cerrar-modal:hover {
+            background: var(--rosa-gradiente);
+            color: var(--blanco);
+            border-color: transparent;
+        }
+
+        .modal-body {
+            padding: 22px 26px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .bloque-detalle {
+            background: var(--rosa-superficie);
+            border: 1px solid var(--borde-suave);
+            border-radius: var(--radio-md);
+            padding: 16px;
+        }
+
+        .bloque-detalle h4 {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--rosa-fuerte);
+            margin-bottom: 10px;
+        }
+
+        .grid-datos-cliente {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 16px;
+            font-size: 0.82rem;
+        }
+
+        .dato-item span {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--texto-secundario);
+        }
+
+        .dato-item strong {
+            color: var(--texto-oscuro);
+            font-weight: 600;
+        }
+
+        .lista-articulos-modal {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .lista-articulos-modal li {
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.82rem;
+        }
+
+        .art-desc small {
+            display: block;
+            color: var(--texto-secundario);
+            font-size: 0.75rem;
+            margin-top: 3px;
+        }
+
+        .art-precio {
+            font-weight: 700;
+            color: var(--rosa-fuerte);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .modal-footer {
+            padding: 18px 26px;
+            border-top: 1px solid var(--borde-suave);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-wa-cliente {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 42px;
+            padding: 0 20px;
+            background: var(--rosa-gradiente);
+            color: var(--blanco);
+            border-radius: var(--radio-pill);
+            font-size: 0.84rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 6px 18px -4px rgba(255, 166, 201, 0.6);
+            transition: transform 0.2s ease;
+        }
+
+        .btn-wa-cliente:hover {
+            transform: translateY(-1px);
+        }
+
+        /* =========================================================
+           TOAST DE CONFIRMACIÓN PERSONALIZADO
+           ========================================================= */
+        .toast-admin {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--texto-oscuro);
+            color: var(--blanco);
+            padding: 12px 20px;
+            border-radius: var(--radio-pill);
+            font-size: 0.82rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--sombra-flotante);
+            z-index: 1200;
+            opacity: 0;
+            transform: translateY(15px);
+            pointer-events: none;
+            transition: all 0.25s ease;
+        }
+
+        .toast-admin.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           PIE DE PÁGINA SUTIL
+           ========================================================= */
+        .footer-admin {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.74rem;
+            color: var(--texto-secundario);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* =========================================================
+           RESPONSIVE TABLET Y MÓVIL
+           ========================================================= */
+        @media (max-width: 980px) {
+            .header-admin {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 20px;
+            }
+            .header-izq, .header-der {
+                justify-content: center;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 14px 12px 40px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .panel-pedidos {
+                padding: 18px 14px;
+            }
+            .buscador-wrapper {
+                width: 100%;
+            }
+            .grid-datos-cliente {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <div class="dashboard">
-        <div class="header-admin">
-            <h1>📊 Panel de Control - Minuit</h1>
-            <span id="fecha-actual" style="font-size: 0.9rem; color: #7a656d;"></span>
-        </div>
+    <div class="contenedor-admin">
+        <!-- CABECERA SIMÉTRICA -->
+        <header class="header-admin">
+            <div class="header-izq">
+                <span class="badge-taller">
+                    <span class="punto-vivo"></span>
+                    Sincronizado en vivo
+                </span>
+            </div>
 
-        <!-- TARJETAS DE ESTADÍSTICAS -->
-        <div class="stats-grid">
-            <div class="stat-card">
-                <h3>Total Pedidos</h3>
-                <p id="stat-total">0</p>
+            <div class="header-centro">
+                <div class="marca-logo-mask" role="img" aria-label="Minuit Letters Design"></div>
+                <span class="marca-subtitulo">Panel de Administración · Taller</span>
             </div>
-            <div class="stat-card">
-                <h3>Ventas Estimadas</h3>
-                <p id="stat-ventas">$0.00 MXN</p>
-            </div>
-            <div class="stat-card">
-                <h3>Pendientes de Atender</h3>
-                <p id="stat-pendientes">0</p>
-            </div>
-        </div>
 
-        <!-- BARRA DE BUSCAR Y FILTRAR -->
-        <div class="controles-barra">
-            <input type="text" id="input-buscar" class="buscador" placeholder="🔍 Buscar por cliente o ticket..." onkeyup="filtrarPedidos()">
-            
-            <div class="filtros-estado">
-                <button class="btn-filtro active" onclick="cambiarFiltro('Todos', this)">Todos</button>
-                <button class="btn-filtro" onclick="cambiarFiltro('Pendiente', this)">Pendientes</button>
-                <button class="btn-filtro" onclick="cambiarFiltro('En Producción', this)">En Producción</button>
-                <button class="btn-filtro" onclick="cambiarFiltro('Listo', this)">Listos</button>
+            <div class="header-der">
+                <div class="fecha-pill">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <span id="fecha-actual"></span>
+                </div>
+                <a href="index.html" target="_blank" class="btn-ir-tienda">
+                    <span>Ver Catálogo</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
             </div>
-        </div>
+        </header>
 
-        <!-- TABLA -->
-        <div class="table-responsive">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Ticket / Fecha</th>
-                        <th>Cliente / Contacto</th>
-                        <th>Total</th>
-                        <th>Estatus</th>
-                        <th>Documentos y Logos</th>
-                    </tr>
-                </thead>
-                <tbody id="tabla_pedidos">
-                    <!-- Se llena dinámicamente -->
-                </tbody>
-            </table>
+        <!-- 4 TARJETAS DE MÉTRICAS SIMÉTRICAS -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span class="stat-label">Total Pedidos</span>
+                    <span class="stat-valor" id="stat-total">0</span>
+                </div>
+                <div class="stat-icono">
+                    <div class="cora-mini-mask"></div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span class="stat-label">Por Atender</span>
+                    <span class="stat-valor" id="stat-pendientes">0</span>
+                </div>
+                <div class="stat-icono">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span class="stat-label">En Producción</span>
+                    <span class="stat-valor" id="stat-produccion">0</span>
+                </div>
+                <div class="stat-icono">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span class="stat-label">Ventas Estimadas</span>
+                    <span class="stat-valor" id="stat-ventas">$0.00</span>
+                </div>
+                <div class="stat-icono">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL PRINCIPAL DE PEDIDOS -->
+        <main class="panel-pedidos">
+            <div class="controles-barra">
+                <div class="buscador-wrapper">
+                    <span class="buscador-icono">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </span>
+                    <input type="text" id="input-buscar" class="buscador" placeholder="Buscar por cliente, marca o ticket..." oninput="manejarBusqueda()">
+                    <button type="button" id="btn-clear-search" class="btn-limpiar-busqueda" onclick="limpiarBusqueda()" aria-label="Limpiar búsqueda">&times;</button>
+                </div>
+
+                <div class="filtros-estado" role="tablist">
+                    <button type="button" class="btn-filtro active" onclick="cambiarFiltro('Todos', this)">
+                        Todos <span class="contador-tab" id="cnt-Todos">0</span>
+                    </button>
+                    <button type="button" class="btn-filtro" onclick="cambiarFiltro('Pendiente', this)">
+                        Pendientes <span class="contador-tab" id="cnt-Pendiente">0</span>
+                    </button>
+                    <button type="button" class="btn-filtro" onclick="cambiarFiltro('En Producción', this)">
+                        En Producción <span class="contador-tab" id="cnt-EnProduccion">0</span>
+                    </button>
+                    <button type="button" class="btn-filtro" onclick="cambiarFiltro('Listo', this)">
+                        Listos <span class="contador-tab" id="cnt-Listo">0</span>
+                    </button>
+                    <button type="button" class="btn-filtro" onclick="cambiarFiltro('Entregado', this)">
+                        Entregados <span class="contador-tab" id="cnt-Entregado">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket / Fecha</th>
+                            <th>Cliente / Marca</th>
+                            <th>Total / Entrega</th>
+                            <th>Estatus de Taller</th>
+                            <th>Nota y Logotipos</th>
+                            <th>Detalle</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla_pedidos">
+                        <tr>
+                            <td colspan="6">
+                                <div class="estado-tabla-box">
+                                    <div class="cora-latido"></div>
+                                    <span class="estado-titulo">Cargando pedidos del taller...</span>
+                                    <span class="estado-sub">Conectando en tiempo real con Minuit</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <footer class="footer-admin">
+            <div class="cora-mini-mask" style="width:14px;height:13px;"></div>
+            <span>Minuit Letters Design · Gestión Interna de Pedidos</span>
+        </footer>
+    </div>
+
+    <!-- MODAL DE INSPECCIÓN COMPLETA DEL PEDIDO -->
+    <div id="modal-detalle-pedido" class="modal-overlay" onclick="cerrarModalSiFondo(event)">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-header-izq">
+                    <div class="cora-mini-mask"></div>
+                    <h3 class="modal-titulo" id="modal-ticket-titulo">Pedido MIN-0000</h3>
+                </div>
+                <button type="button" class="btn-cerrar-modal" onclick="cerrarModalDetalle()" aria-label="Cerrar">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <div class="modal-body" id="modal-detalle-cuerpo">
+                <!-- Se llena dinámicamente -->
+            </div>
+
+            <div class="modal-footer">
+                <div>
+                    <span style="font-size:0.72rem;color:var(--texto-secundario);display:block;">Total del pedido</span>
+                    <strong id="modal-detalle-total" style="font-size:1.15rem;color:var(--texto-oscuro);">$0.00 MXN</strong>
+                </div>
+                <a id="modal-btn-wa" href="#" target="_blank" rel="noopener" class="btn-wa-cliente">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    <span>Escribir por WhatsApp</span>
+                </a>
+            </div>
         </div>
     </div>
 
+    <!-- TOAST DE NOTIFICACIÓN -->
+    <div id="toast-admin" class="toast-admin">
+        <div class="cora-mini-mask" style="width:15px;height:14px;"></div>
+        <span id="toast-admin-texto">Estatus actualizado</span>
+    </div>
+
     <script>
-        // CONFIGURACIÓN DE FIREBASE (Tus claves reales)
+        // CONFIGURACIÓN DE FIREBASE
         const firebaseConfig = {
             apiKey: "AIzaSyB7X4u34sH2F9rmfSBvgVzOejK4TnCJ1MY",
             authDomain: "minuit-a7053.firebaseapp.com",
@@ -124,10 +1212,20 @@
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
 
-        document.getElementById("fecha-actual").innerText = new Date().toLocaleDateString("es-MX", { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        document.getElementById("fecha-actual").innerText = new Date().toLocaleDateString("es-MX", {
+            weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
+        });
 
         let listaPedidosGlobal = [];
         let filtroActual = "Todos";
+        const ESTADOS_DISPONIBLES = ["Pendiente", "En Producción", "Listo", "Entregado"];
+
+        // Cerrar menús desplegables al hacer clic fuera
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".dropdown-estatus")) {
+                document.querySelectorAll(".dropdown-estatus.abierto").forEach(el => el.classList.remove("abierto"));
+            }
+        });
 
         // ESCUCHAR PEDIDOS EN TIEMPO REAL
         db.collection("pedidos").orderBy("fecha", "desc").onSnapshot((querySnapshot) => {
@@ -143,83 +1241,170 @@
             const tabla = document.getElementById("tabla_pedidos");
             tabla.innerHTML = "";
 
-            let textoBusqueda = document.getElementById("input-buscar").value.toLowerCase();
+            const textoBusqueda = document.getElementById("input-buscar").value.trim().toLowerCase();
 
-            let pedidosFiltrados = pedidos.filter(p => {
-                let coincideFiltro = (filtroActual === "Todos" || p.estado === filtroActual);
-                let coincideBusqueda = p.id.toLowerCase().includes(textoBusqueda) || p.cliente.nombre.toLowerCase().includes(textoBusqueda) || p.cliente.telefono.includes(textoBusqueda);
+            const pedidosFiltrados = pedidos.filter(p => {
+                const estadoItem = p.estado || "Pendiente";
+                const coincideFiltro = (filtroActual === "Todos" || estadoItem === filtroActual);
+                const nombre = (p.cliente?.nombre || "").toLowerCase();
+                const marca = (p.cliente?.marca || "").toLowerCase();
+                const tel = (p.cliente?.telefono || "");
+                const ticket = (p.id || "").toLowerCase();
+                const coincideBusqueda = ticket.includes(textoBusqueda) || nombre.includes(textoBusqueda) || marca.includes(textoBusqueda) || tel.includes(textoBusqueda);
                 return coincideFiltro && coincideBusqueda;
             });
 
             if (pedidosFiltrados.length === 0) {
-                tabla.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #888; padding: 20px;">No se encontraron pedidos.</td></tr>`;
+                tabla.innerHTML = `
+                    <tr>
+                        <td colspan="6">
+                            <div class="estado-tabla-box">
+                                <div class="cora-mini-mask" style="width:36px;height:33px;opacity:0.45;"></div>
+                                <span class="estado-titulo">Sin pedidos en esta vista</span>
+                                <span class="estado-sub">Prueba cambiando el filtro o limpiando la búsqueda.</span>
+                            </div>
+                        </td>
+                    </tr>`;
                 return;
             }
 
             pedidosFiltrados.forEach(pedido => {
-                let fechaFormateada = pedido.fecha ? new Date(pedido.fecha.toDate()).toLocaleDateString("es-MX") : "Reciente";
-                
-                // Generar botones de archivos (PDF + Logos)
-                let htmlArchivos = "";
+                const fechaFormateada = pedido.fecha
+                    ? new Date(pedido.fecha.toDate()).toLocaleDateString("es-MX", { day: '2-digit', month: 'short', year: 'numeric' })
+                    : "Reciente";
+
+                // Botones de archivos simétricos
+                let htmlArchivos = `<div class="grupo-archivos">`;
+                let tieneArchivos = false;
+
                 if (pedido.archivos_adjuntos) {
                     if (pedido.archivos_adjuntos.pdfNota && pedido.archivos_adjuntos.pdfNota.url) {
-                        htmlArchivos += `<a href="${pedido.archivos_adjuntos.pdfNota.url}" target="_blank" class="btn-archivo pdf">📄 Ver Nota PDF</a><br>`;
+                        tieneArchivos = true;
+                        htmlArchivos += `
+                            <a href="${pedido.archivos_adjuntos.pdfNota.url}" target="_blank" rel="noopener" class="btn-archivo pdf">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                                <span>Nota PDF</span>
+                            </a>`;
                     }
                     for (const [key, archivo] of Object.entries(pedido.archivos_adjuntos)) {
-                        if (key !== 'pdfNota') {
-                            let etiqueta = archivo.vectorizado ? "Vectorizado" : "NO Vectorizado";
-                            htmlArchivos += `<a href="${archivo.url}" target="_blank" class="btn-archivo">⬇️ Logo (${etiqueta})</a><br>`;
+                        if (key !== 'pdfNota' && archivo && archivo.url) {
+                            tieneArchivos = true;
+                            const claseLogo = archivo.vectorizado ? "logo-ok" : "logo-warn";
+                            const textoLogo = archivo.vectorizado ? "Logo · Vectorizado" : "Logo · Sin Vectorizar";
+                            htmlArchivos += `
+                                <a href="${archivo.url}" target="_blank" rel="noopener" class="btn-archivo ${claseLogo}">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                    <span>${textoLogo}</span>
+                                </a>`;
                         }
                     }
                 }
-                if (!htmlArchivos) htmlArchivos = "<span style='color:#aaa; font-size:0.8rem;'>Sin archivos</span>";
+                htmlArchivos += `</div>`;
+                if (!tieneArchivos) {
+                    htmlArchivos = `<span style="color:var(--texto-suave);font-size:0.78rem;">Sin adjuntos</span>`;
+                }
 
-                // Selector de estado interactivo
-                let estadoActual = pedido.estado || "Pendiente";
-                let claseSelect = `select-estado est-${estadoActual.replace(/\s+/g, '')}`;
+                // Dropdown personalizado de estatus
+                const estadoActual = pedido.estado || "Pendiente";
+                const claseEstado = `est-${estadoActual.replace(/\s+/g, '')}`;
 
-                let selectHtml = `
-                    <select class="${claseSelect}" onchange="cambiarEstado('${pedido.idDoc}', this.value)">
-                        <option value="Pendiente" ${estadoActual === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
-                        <option value="En Producción" ${estadoActual === 'En Producción' ? 'selected' : ''}>En Producción</option>
-                        <option value="Listo" ${estadoActual === 'Listo' ? 'selected' : ''}>Listo</option>
-                        <option value="Entregado" ${estadoActual === 'Entregado' ? 'selected' : ''}>Entregado</option>
-                    </select>
+                const opcionesMenu = ESTADOS_DISPONIBLES.map(est => {
+                    const claseDot = `est-${est.replace(/\s+/g, '')}`;
+                    const seleccionada = est === estadoActual ? "seleccionada" : "";
+                    return `
+                        <button type="button" class="opcion-estatus ${seleccionada} ${claseDot}" style="background:transparent;border:none;" onclick="seleccionarEstado('${pedido.idDoc}', '${est}')">
+                            <span class="dot-estatus"></span>
+                            <span>${est}</span>
+                        </button>`;
+                }).join("");
+
+                const dropdownHtml = `
+                    <div class="dropdown-estatus" id="drop-${pedido.idDoc}">
+                        <button type="button" class="btn-estatus-actual ${claseEstado}" onclick="toggleDropdown('${pedido.idDoc}', event)">
+                            <span class="estatus-izquierda">
+                                <span class="dot-estatus"></span>
+                                <span>${estadoActual}</span>
+                            </span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="menu-estatus-opciones">
+                            ${opcionesMenu}
+                        </div>
+                    </div>
                 `;
+
+                const marcaTag = pedido.cliente?.marca && pedido.cliente.marca !== "N/A"
+                    ? ` · ${pedido.cliente.marca}`
+                    : "";
+                const metodoEntrega = pedido.entrega?.metodo || "Taller";
 
                 tabla.innerHTML += `
                     <tr>
-                        <td><strong>${pedido.id}</strong><br><small style="color:#777;">${fechaFormateada}</small></td>
-                        <td>${pedido.cliente.nombre}<br><small style="color:#555;">📞 ${pedido.cliente.telefono}</small></td>
-                        <td><strong>${pedido.pago.totalFinal}</strong></td>
-                        <td>${selectHtml}</td>
+                        <td>
+                            <span class="ticket-badge">${pedido.id}</span>
+                            <span class="fecha-sub">${fechaFormateada}</span>
+                        </td>
+                        <td>
+                            <span class="cliente-nombre">${pedido.cliente?.nombre || "Cliente"}</span>
+                            <span class="cliente-meta">${pedido.cliente?.telefono || ""}${marcaTag}</span>
+                        </td>
+                        <td>
+                            <span class="total-celda">${pedido.pago?.totalFinal || "$0.00"}</span>
+                            <span class="entrega-tag">${metodoEntrega}</span>
+                        </td>
+                        <td>${dropdownHtml}</td>
                         <td>${htmlArchivos}</td>
+                        <td>
+                            <button type="button" class="btn-detalle" onclick="abrirModalDetalle('${pedido.idDoc}')">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <span>Ver</span>
+                            </button>
+                        </td>
                     </tr>
                 `;
             });
         }
 
-        // CAMBIAR ESTATUS EN TIEMPO REAL EN FIREBASE
-        async function cambiarEstado(idDoc, nuevoEstado) {
+        function toggleDropdown(idDoc, event) {
+            event.stopPropagation();
+            const actual = document.getElementById(`drop-${idDoc}`);
+            const estabaAbierto = actual.classList.contains("abierto");
+            document.querySelectorAll(".dropdown-estatus.abierto").forEach(el => el.classList.remove("abierto"));
+            if (!estabaAbierto) actual.classList.add("abierto");
+        }
+
+        async function seleccionarEstado(idDoc, nuevoEstado) {
+            document.querySelectorAll(".dropdown-estatus.abierto").forEach(el => el.classList.remove("abierto"));
             try {
                 await db.collection("pedidos").doc(idDoc).update({ estado: nuevoEstado });
+                mostrarToast(`Estatus actualizado a "${nuevoEstado}"`);
             } catch (e) {
-                alert("Error al actualizar el estatus: " + e.message);
+                mostrarToast("No se pudo actualizar el estatus");
             }
         }
 
-        // ACTUALIZAR TARJETAS DE ESTADÍSTICAS
         function actualizarEstadisticas(pedidos) {
             document.getElementById("stat-total").innerText = pedidos.length;
-            
-            let sumaVentas = pedidos.reduce((acc, p) => {
-                let num = parseFloat(String(p.pago.totalFinal).replace(/[^0-9.]/g, "")) || 0;
+
+            const sumaVentas = pedidos.reduce((acc, p) => {
+                const num = parseFloat(String(p.pago?.totalFinal || "0").replace(/[^0-9.]/g, "")) || 0;
                 return acc + num;
             }, 0);
-            document.getElementById("stat-ventas").innerText = `$${sumaVentas.toLocaleString('es-MX', {minimumFractionDigits: 2})} MXN`;
+            document.getElementById("stat-ventas").innerText = `$${sumaVentas.toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
 
-            let pendientes = pedidos.filter(p => p.estado === "Pendiente" || !p.estado).length;
+            const pendientes = pedidos.filter(p => (p.estado || "Pendiente") === "Pendiente").length;
+            const enProduccion = pedidos.filter(p => p.estado === "En Producción").length;
+            const listos = pedidos.filter(p => p.estado === "Listo").length;
+            const entregados = pedidos.filter(p => p.estado === "Entregado").length;
+
             document.getElementById("stat-pendientes").innerText = pendientes;
+            document.getElementById("stat-produccion").innerText = enProduccion;
+
+            document.getElementById("cnt-Todos").innerText = pedidos.length;
+            document.getElementById("cnt-Pendiente").innerText = pendientes;
+            document.getElementById("cnt-EnProduccion").innerText = enProduccion;
+            document.getElementById("cnt-Listo").innerText = listos;
+            document.getElementById("cnt-Entregado").innerText = entregados;
         }
 
         function cambiarFiltro(estatus, btn) {
@@ -229,8 +1414,77 @@
             renderizarTabla(listaPedidosGlobal);
         }
 
-        function filtrarPedidos() {
+        function manejarBusqueda() {
+            const val = document.getElementById("input-buscar").value;
+            document.getElementById("btn-clear-search").style.display = val.length > 0 ? "flex" : "none";
             renderizarTabla(listaPedidosGlobal);
+        }
+
+        function limpiarBusqueda() {
+            document.getElementById("input-buscar").value = "";
+            document.getElementById("btn-clear-search").style.display = "none";
+            renderizarTabla(listaPedidosGlobal);
+        }
+
+        function abrirModalDetalle(idDoc) {
+            const pedido = listaPedidosGlobal.find(p => p.idDoc === idDoc);
+            if (!pedido) return;
+
+            document.getElementById("modal-ticket-titulo").innerText = `Pedido ${pedido.id}`;
+            document.getElementById("modal-detalle-total").innerText = pedido.pago?.totalFinal || "$0.00 MXN";
+
+            const telLimpio = (pedido.cliente?.telefono || "").replace(/\D/g, "");
+            const mensajeWA = encodeURIComponent(`Hola ${pedido.cliente?.nombre || ""}, te escribimos de Minuit Letters Design respecto a tu pedido ${pedido.id}.`);
+            document.getElementById("modal-btn-wa").href = `https://wa.me/52${telLimpio}?text=${mensajeWA}`;
+
+            const articulosHtml = (pedido.articulos || []).map(art => `
+                <li>
+                    <div class="art-desc">
+                        <strong>${art.cantidad} × ${art.nombre}</strong>
+                        <small>${art.detalle || ""}</small>
+                    </div>
+                    <span class="art-precio">$${Number(art.subtotal || 0).toFixed(2)}</span>
+                </li>
+            `).join("") || `<li><span>Sin artículos registrados</span></li>`;
+
+            document.getElementById("modal-detalle-cuerpo").innerHTML = `
+                <div class="bloque-detalle">
+                    <h4>Datos del Cliente y Entrega</h4>
+                    <div class="grid-datos-cliente">
+                        <div class="dato-item"><span>Cliente</span><strong>${pedido.cliente?.nombre || "—"}</strong></div>
+                        <div class="dato-item"><span>Teléfono</span><strong>${pedido.cliente?.telefono || "—"}</strong></div>
+                        <div class="dato-item"><span>Marca / Instagram</span><strong>${pedido.cliente?.marca || "N/A"} · ${pedido.cliente?.instagram || "N/A"}</strong></div>
+                        <div class="dato-item"><span>Pago / Factura</span><strong>${pedido.pago?.metodo || "—"} (Factura: ${pedido.pago?.factura || "No"})</strong></div>
+                        <div class="dato-item" style="grid-column: 1 / -1;"><span>Dirección / Modalidad</span><strong>${pedido.entrega?.direccion || "—"}</strong></div>
+                    </div>
+                </div>
+
+                <div class="bloque-detalle">
+                    <h4>Artículos Solicitados</h4>
+                    <ul class="lista-articulos-modal">
+                        ${articulosHtml}
+                    </ul>
+                </div>
+            `;
+
+            document.getElementById("modal-detalle-pedido").classList.add("activo");
+        }
+
+        function cerrarModalDetalle() {
+            document.getElementById("modal-detalle-pedido").classList.remove("activo");
+        }
+
+        function cerrarModalSiFondo(e) {
+            if (e.target.id === "modal-detalle-pedido") cerrarModalDetalle();
+        }
+
+        let timerToast;
+        function mostrarToast(texto) {
+            const toast = document.getElementById("toast-admin");
+            document.getElementById("toast-admin-texto").innerText = texto;
+            toast.classList.add("visible");
+            clearTimeout(timerToast);
+            timerToast = setTimeout(() => toast.classList.remove("visible"), 2600);
         }
     </script>
 </body>
