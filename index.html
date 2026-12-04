@@ -5,19 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
     <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" type="image/png" href="icon_min.png?v=3">
+    <link rel="icon" type="image/png" href="icon_min.png?v=4">
+
+
+
 
 <!-- ========================================= -->
 <!-- MAGIA PARA IPHONE (APP NATIVA)            -->
 <!-- ========================================= -->
-<link rel="apple-touch-icon" href="icon_min.png?v=3">
+<link rel="apple-touch-icon" href="icon_min.png?v=4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Minuit">
 
 <!-- MAGIA PARA ANDROID Y PC (Manifest)        -->
-<link rel="manifest" href="manifest.json?v=3">
-<meta name="theme-color" content="#fdf0f4">
+<link rel="manifest" href="manifest.json?v=4">
+<meta name="theme-color" content="#ffb8d2">
     
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -34,8 +37,6 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Minuit">
 
-<!-- Icono para la pestaña del navegador -->
-<link rel="icon" type="image/png" href="icon_min.png">
     <!-- SEGURO DEFINITIVO ANTI-ZOOM PARA IPHONE -->
     <style>
         input, select, textarea {
@@ -102,6 +103,18 @@
         
         <!-- Flecha derecha con difuminado -->
         <div class="flecha-tabs">❯</div>
+    </div>
+
+    <!-- BANNER SUTIL DE INSTALACIÓN (Solo visible si no es App instalada) -->
+    <div id="banner-pwa" class="banner-instalar-pwa">
+        <div class="banner-instalar-info">
+            <img src="icon_min.png?v=4" alt="App Minuit">
+            <span id="texto-banner-pwa">Instala la App de <strong>Minuit</strong> para cotizar más rápido.</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+            <button type="button" id="btn-instalar-pwa" class="btn-instalar-accion">Instalar</button>
+            <button type="button" onclick="ocultarBannerPWA()" class="btn-cerrar-instalar" aria-label="Cerrar">&times;</button>
+        </div>
     </div>
 
     <main>
