@@ -1062,6 +1062,46 @@ body { padding-bottom: 100px; }
 }
 
 /* =========================================
+   MINI ÍCONO DE APP EN EL PIE DE PÁGINA
+   ========================================= */
+.footer-app-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.btn-app-footer {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--blanco);
+    border: 1px solid var(--borde-suave);
+    border-radius: 999px;
+    padding: 5px 14px 5px 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--texto-oscuro);
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(255, 166, 201, 0.14);
+    transition: all 0.25s ease;
+}
+
+.btn-app-footer:hover {
+    border-color: #ffb8d2;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(255, 166, 201, 0.25);
+}
+
+.icono-app-mini {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    object-fit: cover;
+    display: block;
+}
+
+/* =========================================
    CONTENEDOR DE TABS (EVITA CORTES EN MÓVIL)
    ========================================= */
 .contenedor-tabs {
