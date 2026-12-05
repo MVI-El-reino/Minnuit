@@ -29,7 +29,7 @@
             --blanco: #ffffff;
             --sombra-panel: 0 20px 50px -15px rgba(232, 123, 158, 0.16);
             --sombra-card: 0 6px 20px -6px rgba(232, 123, 158, 0.14);
-            --sombra-flotante: 0 14px 30px -8px rgba(74, 59, 64, 0.16);
+            --sombra-flotante: 0 14px 30px -8px rgba(74, 59, 64, 0.18);
             --radio-xl: 22px;
             --radio-lg: 16px;
             --radio-md: 12px;
@@ -43,7 +43,6 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Scrollbar personalizada */
         ::-webkit-scrollbar {
             width: 7px;
             height: 7px;
@@ -107,7 +106,7 @@
             color: var(--texto-oscuro);
             padding: 7px 14px;
             border-radius: var(--radio-pill);
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 600;
             letter-spacing: 0.04em;
             text-transform: uppercase;
@@ -120,6 +119,7 @@
             background: #48bb78;
             box-shadow: 0 0 0 4px rgba(72, 187, 120, 0.18);
             animation: pulsoVivo 2.2s infinite;
+            flex-shrink: 0;
         }
 
         @keyframes pulsoVivo {
@@ -156,21 +156,22 @@
             display: flex;
             justify-content: flex-end;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .fecha-pill {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             background: var(--rosa-superficie);
             border: 1px solid var(--borde-suave);
-            padding: 8px 16px;
+            padding: 8px 14px;
             border-radius: var(--radio-pill);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 500;
             color: var(--texto-secundario);
             text-transform: capitalize;
+            white-space: nowrap;
         }
 
         .btn-ir-tienda {
@@ -180,12 +181,13 @@
             background: var(--blanco);
             border: 1.5px solid var(--borde-activo);
             color: var(--rosa-fuerte);
-            padding: 8px 16px;
+            padding: 8px 15px;
             border-radius: var(--radio-pill);
             font-family: 'Poppins', sans-serif;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
             text-decoration: none;
+            white-space: nowrap;
             transition: all 0.25s ease;
         }
 
@@ -198,7 +200,7 @@
         }
 
         /* =========================================================
-           TARJETAS DE ESTADÍSTICAS (4 COLUMNAS SIMÉTRICAS)
+           TARJETAS DE ESTADÍSTICAS (4 COLUMNAS EN PC / 2x2 EN MÓVIL)
            ========================================================= */
         .stats-grid {
             display: grid;
@@ -211,12 +213,12 @@
             background: var(--blanco);
             border: 1px solid var(--borde-suave);
             border-radius: var(--radio-lg);
-            padding: 22px 24px;
+            padding: 20px 22px;
             box-shadow: var(--sombra-card);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            gap: 12px;
             position: relative;
             overflow: hidden;
             transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -240,31 +242,36 @@
         .stat-info {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
             min-width: 0;
         }
 
         .stat-label {
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.07em;
             color: var(--texto-secundario);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .stat-valor {
-            font-size: 1.55rem;
+            font-size: 1.5rem;
             font-weight: 700;
             color: var(--texto-oscuro);
             font-variant-numeric: tabular-nums;
             line-height: 1.15;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .stat-icono {
-            width: 46px;
-            height: 46px;
-            border-radius: 14px;
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
             background: var(--rosa-claro);
             border: 1px solid var(--borde-suave);
             color: var(--rosa-fuerte);
@@ -275,8 +282,8 @@
         }
 
         .cora-mini-mask {
-            width: 22px;
-            height: 20px;
+            width: 21px;
+            height: 19px;
             background-color: var(--rosa-fuerte);
             -webkit-mask: url("cora.png") no-repeat center / contain;
             mask: url("cora.png") no-repeat center / contain;
@@ -293,23 +300,22 @@
             box-shadow: var(--sombra-panel);
         }
 
-        /* Barra de herramientas perfectamente alineada (44px de alto) */
         .controles-barra {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 24px;
-            padding-bottom: 20px;
+            gap: 14px;
+            margin-bottom: 22px;
+            padding-bottom: 18px;
             border-bottom: 1px solid var(--borde-suave);
         }
 
         .buscador-wrapper {
             position: relative;
-            width: 330px;
+            width: 320px;
             max-width: 100%;
-            height: 44px;
+            height: 42px;
         }
 
         .buscador-icono {
@@ -324,13 +330,13 @@
 
         .buscador {
             width: 100%;
-            height: 44px;
+            height: 42px;
             padding: 0 38px 0 42px;
             background: var(--rosa-superficie);
             border: 1.5px solid var(--borde-suave);
             border-radius: var(--radio-pill);
             font-family: 'Poppins', sans-serif;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: var(--texto-oscuro);
             outline: none;
             transition: all 0.25s ease;
@@ -372,23 +378,24 @@
             padding: 4px;
             border-radius: var(--radio-pill);
             gap: 4px;
-            flex-wrap: wrap;
         }
 
         .btn-filtro {
             height: 34px;
-            padding: 0 16px;
+            padding: 0 14px;
             border: none;
             background: transparent;
             color: var(--texto-secundario);
             border-radius: var(--radio-pill);
             font-family: 'Poppins', sans-serif;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
             transition: all 0.25s ease;
         }
 
@@ -403,7 +410,7 @@
         }
 
         .contador-tab {
-            font-size: 0.7rem;
+            font-size: 0.69rem;
             padding: 1px 7px;
             border-radius: var(--radio-pill);
             background: rgba(74, 59, 64, 0.08);
@@ -416,7 +423,7 @@
         }
 
         /* =========================================================
-           TABLA DE PEDIDOS
+           TABLA DE PEDIDOS (DESKTOP)
            ========================================================= */
         .table-responsive {
             width: 100%;
@@ -465,6 +472,11 @@
             background-color: var(--rosa-superficie);
         }
 
+        tbody tr.fila-activa {
+            position: relative;
+            z-index: 60;
+        }
+
         tbody td {
             padding: 16px;
             border-bottom: 1px solid var(--borde-suave);
@@ -479,7 +491,7 @@
         .ticket-badge {
             display: inline-block;
             font-weight: 700;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--texto-oscuro);
             background: var(--rosa-claro);
             border: 1px solid var(--borde-suave);
@@ -491,7 +503,7 @@
 
         .fecha-sub {
             display: block;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             color: var(--texto-secundario);
         }
 
@@ -506,7 +518,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-size: 0.78rem;
+            font-size: 0.77rem;
             color: var(--texto-secundario);
             font-variant-numeric: tabular-nums;
         }
@@ -528,7 +540,7 @@
         }
 
         /* =========================================================
-           SELECTOR DE ESTATUS 100% PERSONALIZADO (CERO NATIVO)
+           SELECTOR DE ESTATUS 100% PERSONALIZADO
            ========================================================= */
         .dropdown-estatus {
             position: relative;
@@ -539,11 +551,11 @@
         .btn-estatus-actual {
             width: 100%;
             height: 36px;
-            padding: 0 14px;
+            padding: 0 13px;
             border-radius: var(--radio-pill);
             border: 1.5px solid transparent;
             font-family: 'Poppins', sans-serif;
-            font-size: 0.78rem;
+            font-size: 0.77rem;
             font-weight: 600;
             cursor: pointer;
             display: flex;
@@ -562,6 +574,7 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
+            white-space: nowrap;
         }
 
         .dot-estatus {
@@ -571,7 +584,6 @@
             flex-shrink: 0;
         }
 
-        /* Paleta armónica Minuit para cada estado */
         .est-Pendiente {
             background: #fff6e5;
             border-color: #f6dfad;
@@ -610,7 +622,7 @@
             border-radius: var(--radio-md);
             box-shadow: var(--sombra-flotante);
             padding: 6px;
-            z-index: 200;
+            z-index: 300;
             display: none;
             flex-direction: column;
             gap: 3px;
@@ -655,7 +667,7 @@
         }
 
         /* =========================================================
-           BOTONES DE ARCHIVOS Y ACCIONES (SIMÉTRICOS)
+           BOTONES DE ARCHIVOS Y ACCIONES
            ========================================================= */
         .grupo-archivos {
             display: inline-flex;
@@ -672,7 +684,7 @@
             height: 31px;
             padding: 0 12px;
             border-radius: 8px;
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             font-weight: 600;
             text-decoration: none;
             white-space: nowrap;
@@ -716,7 +728,7 @@
             border: 1.5px solid var(--borde-suave);
             border-radius: var(--radio-pill);
             font-family: 'Poppins', sans-serif;
-            font-size: 0.78rem;
+            font-size: 0.77rem;
             font-weight: 600;
             color: var(--texto-oscuro);
             cursor: pointer;
@@ -731,21 +743,21 @@
         }
 
         /* =========================================================
-           ESTADOS DE CARGA Y VACÍO CON IDENTIDAD MINUIT
+           ESTADOS DE CARGA Y VACÍO
            ========================================================= */
         .estado-tabla-box {
-            padding: 55px 20px;
+            padding: 45px 20px;
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .cora-latido {
-            width: 44px;
-            height: 40px;
+            width: 40px;
+            height: 36px;
             background: var(--rosa-gradiente);
             -webkit-mask: url("cora.png") no-repeat center / contain;
             mask: url("cora.png") no-repeat center / contain;
@@ -758,13 +770,13 @@
         }
 
         .estado-titulo {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 600;
             color: var(--texto-oscuro);
         }
 
         .estado-sub {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: var(--texto-secundario);
         }
 
@@ -780,7 +792,7 @@
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 16px;
         }
 
         .modal-overlay.activo {
@@ -806,7 +818,7 @@
         }
 
         .modal-header {
-            padding: 22px 26px;
+            padding: 18px 22px;
             border-bottom: 1px solid var(--borde-suave);
             display: flex;
             align-items: center;
@@ -820,7 +832,7 @@
         }
 
         .modal-titulo {
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: 700;
             color: var(--texto-oscuro);
         }
@@ -846,22 +858,22 @@
         }
 
         .modal-body {
-            padding: 22px 26px;
+            padding: 18px 22px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 14px;
         }
 
         .bloque-detalle {
             background: var(--rosa-superficie);
             border: 1px solid var(--borde-suave);
             border-radius: var(--radio-md);
-            padding: 16px;
+            padding: 14px;
         }
 
         .bloque-detalle h4 {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             color: var(--rosa-fuerte);
@@ -871,13 +883,13 @@
         .grid-datos-cliente {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px 16px;
-            font-size: 0.82rem;
+            gap: 10px 14px;
+            font-size: 0.8rem;
         }
 
         .dato-item span {
             display: block;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             color: var(--texto-secundario);
         }
 
@@ -890,26 +902,26 @@
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
 
         .lista-articulos-modal li {
             background: var(--blanco);
             border: 1px solid var(--borde-suave);
             border-radius: 10px;
-            padding: 12px 14px;
+            padding: 10px 12px;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 12px;
-            font-size: 0.82rem;
+            gap: 10px;
+            font-size: 0.8rem;
         }
 
         .art-desc small {
             display: block;
             color: var(--texto-secundario);
-            font-size: 0.75rem;
-            margin-top: 3px;
+            font-size: 0.73rem;
+            margin-top: 2px;
         }
 
         .art-precio {
@@ -920,7 +932,7 @@
         }
 
         .modal-footer {
-            padding: 18px 26px;
+            padding: 16px 22px;
             border-top: 1px solid var(--borde-suave);
             display: flex;
             justify-content: space-between;
@@ -933,16 +945,17 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            height: 42px;
-            padding: 0 20px;
+            height: 40px;
+            padding: 0 18px;
             background: var(--rosa-gradiente);
             color: var(--blanco);
             border-radius: var(--radio-pill);
-            font-size: 0.84rem;
+            font-size: 0.8rem;
             font-weight: 600;
             text-decoration: none;
             box-shadow: 0 6px 18px -4px rgba(255, 166, 201, 0.6);
             transition: transform 0.2s ease;
+            white-space: nowrap;
         }
 
         .btn-wa-cliente:hover {
@@ -950,41 +963,39 @@
         }
 
         /* =========================================================
-           TOAST DE CONFIRMACIÓN PERSONALIZADO
+           TOAST DE CONFIRMACIÓN
            ========================================================= */
         .toast-admin {
             position: fixed;
-            bottom: 24px;
-            right: 24px;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(15px);
             background: var(--texto-oscuro);
             color: var(--blanco);
-            padding: 12px 20px;
+            padding: 11px 18px;
             border-radius: var(--radio-pill);
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 500;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             box-shadow: var(--sombra-flotante);
             z-index: 1200;
             opacity: 0;
-            transform: translateY(15px);
             pointer-events: none;
+            white-space: nowrap;
             transition: all 0.25s ease;
         }
 
         .toast-admin.visible {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateX(-50%) translateY(0);
         }
 
-        /* =========================================================
-           PIE DE PÁGINA SUTIL
-           ========================================================= */
         .footer-admin {
-            margin-top: 24px;
+            margin-top: 22px;
             text-align: center;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             color: var(--texto-secundario);
             display: flex;
             align-items: center;
@@ -993,35 +1004,287 @@
         }
 
         /* =========================================================
-           RESPONSIVE TABLET Y MÓVIL
+           ADAPTACIÓN COMPACTA PARA TABLET Y CELULAR (≤ 980px / ≤ 768px)
            ========================================================= */
         @media (max-width: 980px) {
             .header-admin {
                 grid-template-columns: 1fr;
                 text-align: center;
-                padding: 20px;
+                padding: 18px 20px;
+                gap: 12px;
             }
             .header-izq, .header-der {
                 justify-content: center;
             }
             .stats-grid {
                 grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
             }
         }
 
-        @media (max-width: 560px) {
+        @media (max-width: 768px) {
             body {
-                padding: 14px 12px 40px;
+                padding: 12px 12px 44px;
             }
+
+            /* Cabecera compacta */
+            .header-admin {
+                padding: 16px 14px;
+                border-radius: 18px;
+                margin-bottom: 14px;
+                gap: 10px;
+            }
+
+            .badge-taller {
+                padding: 5px 11px;
+                font-size: 0.66rem;
+            }
+
+            .marca-logo-mask {
+                width: 142px;
+                height: 48px;
+            }
+
+            .marca-subtitulo {
+                font-size: 0.62rem;
+                letter-spacing: 0.16em;
+            }
+
+            .header-der {
+                width: 100%;
+                gap: 8px;
+            }
+
+            .fecha-pill, .btn-ir-tienda {
+                flex: 1;
+                justify-content: center;
+                padding: 7px 10px;
+                font-size: 0.72rem;
+            }
+
+            /* Cuadrícula 2x2 simétrica para estadísticas */
             .stats-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                margin-bottom: 14px;
             }
+
+            .stat-card {
+                padding: 14px 14px;
+                border-radius: 14px;
+                gap: 8px;
+            }
+
+            .stat-label {
+                font-size: 0.64rem;
+                letter-spacing: 0.05em;
+            }
+
+            .stat-valor {
+                font-size: 1.18rem;
+            }
+
+            .stat-icono {
+                width: 34px;
+                height: 34px;
+                border-radius: 10px;
+            }
+
+            .stat-icono svg {
+                width: 16px;
+                height: 16px;
+            }
+
+            .cora-mini-mask {
+                width: 16px;
+                height: 15px;
+            }
+
+            /* Panel de pedidos móvil */
             .panel-pedidos {
-                padding: 18px 14px;
+                padding: 16px 14px;
+                border-radius: 18px;
             }
+
+            .controles-barra {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                margin-bottom: 16px;
+                padding-bottom: 14px;
+            }
+
             .buscador-wrapper {
                 width: 100%;
+                height: 40px;
             }
+
+            .buscador {
+                height: 40px;
+                font-size: 0.82rem;
+            }
+
+            /* Filtros en una sola fila deslizable */
+            .filtros-estado {
+                width: 100%;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                justify-content: flex-start;
+                border-radius: var(--radio-pill);
+                padding: 4px;
+                scrollbar-width: none;
+            }
+
+            .filtros-estado::-webkit-scrollbar {
+                display: none;
+            }
+
+            .btn-filtro {
+                height: 32px;
+                padding: 0 12px;
+                font-size: 0.74rem;
+            }
+
+            /* Tabla convertida en tarjetas simétricas de pedido */
+            .table-responsive {
+                overflow: visible;
+            }
+
+            table, tbody {
+                display: block;
+                width: 100%;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tbody tr {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                grid-template-areas:
+                    "ticket total"
+                    "cliente cliente"
+                    "estatus detalle"
+                    "archivos archivos";
+                gap: 10px 10px;
+                background: var(--rosa-superficie);
+                border: 1px solid var(--borde-suave);
+                border-radius: 16px;
+                padding: 14px;
+                margin-bottom: 12px;
+                align-items: center;
+            }
+
+            tbody tr:hover {
+                background-color: var(--rosa-superficie);
+            }
+
+            tbody tr.fila-estado-vacio {
+                display: block;
+                padding: 10px;
+            }
+
+            tbody td {
+                display: block;
+                padding: 0;
+                border: none;
+                text-align: left !important;
+            }
+
+            /* Zona 1: Ticket y fecha */
+            tbody td:nth-child(1) {
+                grid-area: ticket;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .ticket-badge {
+                margin-bottom: 0;
+                font-size: 0.78rem;
+                padding: 3px 9px;
+            }
+
+            .fecha-sub {
+                font-size: 0.71rem;
+            }
+
+            /* Zona 2: Total y modalidad de entrega */
+            tbody td:nth-child(3) {
+                grid-area: total;
+                text-align: right !important;
+            }
+
+            .total-celda {
+                font-size: 0.92rem;
+            }
+
+            .entrega-tag {
+                font-size: 0.68rem;
+            }
+
+            /* Zona 3: Cliente y marca */
+            tbody td:nth-child(2) {
+                grid-area: cliente;
+                padding-top: 8px;
+                border-top: 1px dashed var(--borde-suave);
+            }
+
+            .cliente-nombre {
+                font-size: 0.86rem;
+            }
+
+            .cliente-meta {
+                font-size: 0.74rem;
+            }
+
+            /* Zona 4: Estatus y botón Ver alineados */
+            tbody td:nth-child(4) {
+                grid-area: estatus;
+            }
+
+            .dropdown-estatus {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .btn-estatus-actual {
+                height: 35px;
+                font-size: 0.75rem;
+            }
+
+            tbody td:nth-child(6) {
+                grid-area: detalle;
+                text-align: right !important;
+            }
+
+            .btn-detalle {
+                height: 35px;
+                padding: 0 13px;
+                font-size: 0.75rem;
+            }
+
+            /* Zona 5: Botones de PDF y Logotipos en fila horizontal */
+            tbody td:nth-child(5) {
+                grid-area: archivos;
+            }
+
+            .grupo-archivos {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 6px;
+                width: 100%;
+            }
+
+            .btn-archivo {
+                height: 30px;
+                padding: 0 10px;
+                font-size: 0.71rem;
+            }
+
             .grid-datos-cliente {
                 grid-template-columns: 1fr;
             }
@@ -1047,17 +1310,17 @@
 
             <div class="header-der">
                 <div class="fecha-pill">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                     <span id="fecha-actual"></span>
                 </div>
                 <a href="index.html" target="_blank" class="btn-ir-tienda">
                     <span>Ver Catálogo</span>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                 </a>
             </div>
         </header>
 
-        <!-- 4 TARJETAS DE MÉTRICAS SIMÉTRICAS -->
+        <!-- 4 TARJETAS DE MÉTRICAS (4 COL EN PC / 2x2 EN CELULAR) -->
         <section class="stats-grid">
             <div class="stat-card">
                 <div class="stat-info">
@@ -1075,7 +1338,7 @@
                     <span class="stat-valor" id="stat-pendientes">0</span>
                 </div>
                 <div class="stat-icono">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                 </div>
             </div>
 
@@ -1085,7 +1348,7 @@
                     <span class="stat-valor" id="stat-produccion">0</span>
                 </div>
                 <div class="stat-icono">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
                 </div>
             </div>
 
@@ -1095,7 +1358,7 @@
                     <span class="stat-valor" id="stat-ventas">$0.00</span>
                 </div>
                 <div class="stat-icono">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
                 </div>
             </div>
         </section>
@@ -1105,7 +1368,7 @@
             <div class="controles-barra">
                 <div class="buscador-wrapper">
                     <span class="buscador-icono">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     </span>
                     <input type="text" id="input-buscar" class="buscador" placeholder="Buscar por cliente, marca o ticket..." oninput="manejarBusqueda()">
                     <button type="button" id="btn-clear-search" class="btn-limpiar-busqueda" onclick="limpiarBusqueda()" aria-label="Limpiar búsqueda">&times;</button>
@@ -1143,7 +1406,7 @@
                         </tr>
                     </thead>
                     <tbody id="tabla_pedidos">
-                        <tr>
+                        <tr class="fila-estado-vacio">
                             <td colspan="6">
                                 <div class="estado-tabla-box">
                                     <div class="cora-latido"></div>
@@ -1176,18 +1439,16 @@
                 </button>
             </div>
 
-            <div class="modal-body" id="modal-detalle-cuerpo">
-                <!-- Se llena dinámicamente -->
-            </div>
+            <div class="modal-body" id="modal-detalle-cuerpo"></div>
 
             <div class="modal-footer">
                 <div>
-                    <span style="font-size:0.72rem;color:var(--texto-secundario);display:block;">Total del pedido</span>
-                    <strong id="modal-detalle-total" style="font-size:1.15rem;color:var(--texto-oscuro);">$0.00 MXN</strong>
+                    <span style="font-size:0.7rem;color:var(--texto-secundario);display:block;">Total del pedido</span>
+                    <strong id="modal-detalle-total" style="font-size:1.08rem;color:var(--texto-oscuro);">$0.00 MXN</strong>
                 </div>
                 <a id="modal-btn-wa" href="#" target="_blank" rel="noopener" class="btn-wa-cliente">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                    <span>Escribir por WhatsApp</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    <span>WhatsApp</span>
                 </a>
             </div>
         </div>
@@ -1195,12 +1456,11 @@
 
     <!-- TOAST DE NOTIFICACIÓN -->
     <div id="toast-admin" class="toast-admin">
-        <div class="cora-mini-mask" style="width:15px;height:14px;"></div>
+        <div class="cora-mini-mask" style="width:14px;height:13px;"></div>
         <span id="toast-admin-texto">Estatus actualizado</span>
     </div>
 
     <script>
-        // CONFIGURACIÓN DE FIREBASE
         const firebaseConfig = {
             apiKey: "AIzaSyB7X4u34sH2F9rmfSBvgVzOejK4TnCJ1MY",
             authDomain: "minuit-a7053.firebaseapp.com",
@@ -1220,14 +1480,17 @@
         let filtroActual = "Todos";
         const ESTADOS_DISPONIBLES = ["Pendiente", "En Producción", "Listo", "Entregado"];
 
-        // Cerrar menús desplegables al hacer clic fuera
         document.addEventListener("click", (e) => {
             if (!e.target.closest(".dropdown-estatus")) {
-                document.querySelectorAll(".dropdown-estatus.abierto").forEach(el => el.classList.remove("abierto"));
+                cerrarTodosLosDropdowns();
             }
         });
 
-        // ESCUCHAR PEDIDOS EN TIEMPO REAL
+        function cerrarTodosLosDropdowns() {
+            document.querySelectorAll(".dropdown-estatus.abierto").forEach(el => el.classList.remove("abierto"));
+            document.querySelectorAll("tr.fila-activa").forEach(tr => tr.classList.remove("fila-activa"));
+        }
+
         db.collection("pedidos").orderBy("fecha", "desc").onSnapshot((querySnapshot) => {
             listaPedidosGlobal = [];
             querySnapshot.forEach((doc) => {
@@ -1256,10 +1519,10 @@
 
             if (pedidosFiltrados.length === 0) {
                 tabla.innerHTML = `
-                    <tr>
+                    <tr class="fila-estado-vacio">
                         <td colspan="6">
                             <div class="estado-tabla-box">
-                                <div class="cora-mini-mask" style="width:36px;height:33px;opacity:0.45;"></div>
+                                <div class="cora-mini-mask" style="width:34px;height:31px;opacity:0.45;"></div>
                                 <span class="estado-titulo">Sin pedidos en esta vista</span>
                                 <span class="estado-sub">Prueba cambiando el filtro o limpiando la búsqueda.</span>
                             </div>
@@ -1273,7 +1536,6 @@
                     ? new Date(pedido.fecha.toDate()).toLocaleDateString("es-MX", { day: '2-digit', month: 'short', year: 'numeric' })
                     : "Reciente";
 
-                // Botones de archivos simétricos
                 let htmlArchivos = `<div class="grupo-archivos">`;
                 let tieneArchivos = false;
 
@@ -1301,10 +1563,9 @@
                 }
                 htmlArchivos += `</div>`;
                 if (!tieneArchivos) {
-                    htmlArchivos = `<span style="color:var(--texto-suave);font-size:0.78rem;">Sin adjuntos</span>`;
+                    htmlArchivos = `<span style="color:var(--texto-suave);font-size:0.74rem;">Sin adjuntos</span>`;
                 }
 
-                // Dropdown personalizado de estatus
                 const estadoActual = pedido.estado || "Pendiente";
                 const claseEstado = `est-${estadoActual.replace(/\s+/g, '')}`;
 
@@ -1369,12 +1630,16 @@
             event.stopPropagation();
             const actual = document.getElementById(`drop-${idDoc}`);
             const estabaAbierto = actual.classList.contains("abierto");
-            document.querySelectorAll(".dropdown-estatus.abierto").forEach(el => el.classList.remove("abierto"));
-            if (!estabaAbierto) actual.classList.add("abierto");
+            cerrarTodosLosDropdowns();
+            if (!estabaAbierto) {
+                actual.classList.add("abierto");
+                const filaPadre = actual.closest("tr");
+                if (filaPadre) filaPadre.classList.add("fila-activa");
+            }
         }
 
         async function seleccionarEstado(idDoc, nuevoEstado) {
-            document.querySelectorAll(".dropdown-estatus.abierto").forEach(el => el.classList.remove("abierto"));
+            cerrarTodosLosDropdowns();
             try {
                 await db.collection("pedidos").doc(idDoc).update({ estado: nuevoEstado });
                 mostrarToast(`Estatus actualizado a "${nuevoEstado}"`);
@@ -1411,6 +1676,7 @@
             filtroActual = estatus;
             document.querySelectorAll('.btn-filtro').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
+            btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
             renderizarTabla(listaPedidosGlobal);
         }
 
