@@ -39,6 +39,213 @@
     -webkit-mask: url("miniut.png") no-repeat center / contain;
     mask: url("miniut.png") no-repeat center / contain;
 }
+/* =========================================================
+   PANTALLA DE BIENVENIDA EDITORIAL (MINUIT)
+   ========================================================= */
+.bienvenida-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    background-color: #fdf0f4;
+    background-image:
+        radial-gradient(circle at 15% 12%, rgba(255, 184, 210, 0.35) 0%, transparent 42%),
+        radial-gradient(circle at 85% 88%, rgba(255, 166, 201, 0.28) 0%, transparent 45%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.bienvenida-overlay.oculta {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.bienvenida-card {
+    background: #ffffff;
+    border: 1px solid #f5dce4;
+    border-radius: 26px;
+    width: 100%;
+    max-width: 420px;
+    padding: 34px 26px 26px;
+    text-align: center;
+    box-shadow: 0 22px 50px -15px rgba(232, 123, 158, 0.22);
+}
+
+.bienvenida-logo-mask {
+    width: 195px;
+    height: 72px;
+    margin: 0 auto 4px;
+    background: linear-gradient(135deg, #FFA6C9 0%, #ffb8d2 100%);
+    -webkit-mask: url("miniut.png") no-repeat center / contain;
+    mask: url("miniut.png") no-repeat center / contain;
+}
+
+.bienvenida-etiqueta {
+    display: inline-block;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #9e7f8a;
+    margin-bottom: 20px;
+}
+
+.bienvenida-titulo {
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: #4a3b40;
+    margin: 0 0 6px;
+    line-height: 1.25;
+}
+
+.bienvenida-subtitulo {
+    font-size: 0.86rem;
+    color: #8f727c;
+    margin: 0 0 24px;
+    line-height: 1.4;
+}
+
+.bienvenida-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-bienvenida {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    text-decoration: none;
+    text-align: left;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.btn-bienvenida:hover {
+    transform: translateY(-2px);
+}
+
+.btn-bienvenida.primario {
+    background: linear-gradient(135deg, #FFA6C9 0%, #ffb8d2 100%);
+    border: 1.5px solid transparent;
+    color: #ffffff;
+    box-shadow: 0 10px 24px -6px rgba(255, 166, 201, 0.65);
+}
+
+.btn-bienvenida.primario .btn-bienvenida-icono {
+    background: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+}
+
+.btn-bienvenida.primario small {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.btn-bienvenida.secundario {
+    background: #fff9fb;
+    border: 1.5px solid #f5dce4;
+    color: #4a3b40;
+}
+
+.btn-bienvenida.secundario:hover {
+    border-color: #ffb8d2;
+    background: #ffffff;
+    box-shadow: 0 8px 20px -6px rgba(232, 123, 158, 0.2);
+}
+
+.btn-bienvenida.secundario .btn-bienvenida-icono {
+    background: #fdf0f4;
+    border: 1px solid #f5dce4;
+    color: #e87b9e;
+}
+
+.btn-bienvenida.secundario small {
+    color: #8f727c;
+}
+
+.btn-bienvenida-icono {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.btn-bienvenida-texto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.btn-bienvenida-texto strong {
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.btn-bienvenida-texto small {
+    font-size: 0.74rem;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.btn-bienvenida-flecha {
+    flex-shrink: 0;
+    opacity: 0.75;
+}
+
+.bienvenida-footer {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px dashed #f5dce4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.73rem;
+    color: #9e7f8a;
+}
+
+.bienvenida-cora-mini {
+    width: 14px;
+    height: 13px;
+    background: #ffb8d2;
+    -webkit-mask: url("cora.png") no-repeat center / contain;
+    mask: url("cora.png") no-repeat center / contain;
+}
+
+.btn-volver-inicio {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 32px;
+    padding: 0 12px;
+    background: #ffffff;
+    border: 1px solid #f5dce4;
+    border-radius: 999px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #8f727c;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(232, 123, 158, 0.12);
+}
 /* =========================================
    ANIMACIÓN DE ENTRADA
    ========================================= */
