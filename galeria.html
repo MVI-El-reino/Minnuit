@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="icon_min.png?v=4">
+    <link rel="apple-touch-icon" href="icon_min.png?v=4">
+    <meta name="theme-color" content="#ffb8d2">
+    <title>Galería · Minuit Letters Design</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --rosa-brillante: #ffb8d2;
+            --rosa-acento: #FFA6C9;
+            --rosa-fuerte: #e87b9e;
+            --rosa-gradiente: linear-gradient(135deg, #FFA6C9 0%, #ffb8d2 100%);
+            --rosa-claro: #fdf0f4;
+            --rosa-superficie: #fff9fb;
+            --borde-suave: #f5dce4;
+            --texto-oscuro: #4a3b40;
+            --texto-secundario: #8f727c;
+            --blanco: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            touch-action: manipulation;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--rosa-claro);
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(255, 184, 210, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 88% 92%, rgba(255, 166, 201, 0.25) 0%, transparent 42%);
+            color: var(--texto-oscuro);
+            min-height: 100dvh;
+            padding: calc(16px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom));
+        }
+
+        .contenedor {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        /* Cabecera simétrica */
+        .top-bar {
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: 20px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            box-shadow: 0 10px 30px -12px rgba(232, 123, 158, 0.18);
+        }
+
+        .btn-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 34px;
+            padding: 0 13px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-decoration: none;
+            width: fit-content;
+        }
+
+        .btn-nav.volver {
+            background: var(--rosa-superficie);
+            border: 1px solid var(--borde-suave);
+            color: var(--texto-oscuro);
+        }
+
+        .btn-nav.pedir {
+            justify-self: end;
+            background: var(--rosa-gradiente);
+            color: var(--blanco);
+            box-shadow: 0 4px 12px -3px rgba(255, 166, 201, 0.6);
+        }
+
+        .logo-mask {
+            width: 132px;
+            height: 46px;
+            background: var(--rosa-gradiente);
+            -webkit-mask: url("miniut.png") no-repeat center / contain;
+            mask: url("miniut.png") no-repeat center / contain;
+        }
+
+        /* Encabezado editorial de museo */
+        .museo-intro {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .museo-intro h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .museo-intro p {
+            font-size: 0.82rem;
+            color: var(--texto-secundario);
+        }
+
+        /* Filtros por categoría en barra deslizable */
+        .filtros-galeria {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        @media (max-width: 640px) {
+            .filtros-galeria {
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 4px;
+                scrollbar-width: none;
+            }
+            .filtros-galeria::-webkit-scrollbar { display: none; }
+        }
+
+        .btn-cat {
+            height: 36px;
+            padding: 0 16px;
+            border-radius: 999px;
+            border: 1px solid var(--borde-suave);
+            background: var(--blanco);
+            color: var(--texto-secundario);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .btn-cat.active {
+            background: var(--rosa-gradiente);
+            border-color: transparent;
+            color: var(--blanco);
+            box-shadow: 0 4px 12px -2px rgba(255, 166, 201, 0.55);
+        }
+
+        /* Cuadrícula simétrica tipo museo */
+        .grid-museo {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 820px) {
+            .grid-museo { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        }
+
+        .obra-card {
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px -10px rgba(232, 123, 158, 0.16);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease;
+        }
+
+        .obra-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .obra-marco {
+            aspect-ratio: 1 / 1;
+            width: 100%;
+            background: var(--rosa-superficie);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .obra-marco img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .obra-card:hover .obra-marco img {
+            transform: scale(1.04);
+        }
+
+        .obra-pie {
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .obra-cat {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--rosa-fuerte);
+        }
+
+        .obra-titulo {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--texto-oscuro);
+        }
+
+        /* Lightbox de vista ampliada */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(74, 59, 64, 0.72);
+            backdrop-filter: blur(6px);
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .lightbox.activo {
+            display: flex;
+        }
+
+        .lightbox-card {
+            background: var(--blanco);
+            border-radius: 22px;
+            max-width: 460px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .lightbox-card img {
+            width: 100%;
+            max-height: 62dvh;
+            object-fit: cover;
+            display: block;
+        }
+
+        .lightbox-info {
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-cotizar-obra {
+            display: inline-flex;
+            align-items: center;
+            height: 38px;
+            padding: 0 16px;
+            border-radius: 999px;
+            background: var(--rosa-gradiente);
+            color: var(--blanco);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <header class="top-bar">
+            <a href="index.html?vista=menu" class="btn-nav volver">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Inicio</span>
+            </a>
+            <div class="logo-mask" role="img" aria-label="Minuit"></div>
+            <a href="index.html?ir=pedir" class="btn-nav pedir">Cotizar</a>
+        </header>
+
+        <section class="museo-intro">
+            <h1>Galería de Inspiración</h1>
+            <p>Explora nuestros acabados, materiales y personalizaciones por categoría.</p>
+        </section>
+
+        <nav class="filtros-galeria">
+            <button type="button" class="btn-cat active" onclick="filtrarGaleria('Todas', this)">Todas</button>
+            <button type="button" class="btn-cat" onclick="filtrarGaleria('Bases MDF', this)">Bases MDF</button>
+            <button type="button" class="btn-cat" onclick="filtrarGaleria('Cajas Pastel', this)">Cajas Pastel</button>
+            <button type="button" class="btn-cat" onclick="filtrarGaleria('Cajas Cupcakes', this)">Cajas Cupcakes</button>
+            <button type="button" class="btn-cat" onclick="filtrarGaleria('Cake Toppers', this)">Cake Toppers</button>
+            <button type="button" class="btn-cat" onclick="filtrarGaleria('Chuli Box', this)">Chuli Box</button>
+        </nav>
+
+        <main id="grid-galeria" class="grid-museo"></main>
+    </div>
+
+    <!-- LIGHTBOX DE VISTA AMPLIADA -->
+    <div id="lightbox-galeria" class="lightbox" onclick="if(event.target===this) cerrarLightbox()">
+        <div class="lightbox-card">
+            <img id="lb-imagen" src="" alt="">
+            <div class="lightbox-info">
+                <div>
+                    <span id="lb-categoria" class="obra-cat"></span>
+                    <h3 id="lb-titulo" class="obra-titulo"></h3>
+                </div>
+                <a id="lb-btn-cotizar" href="index.html?ir=pedir" class="btn-cotizar-obra">Cotizar este estilo</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+
+        // Reemplaza las URLs de "imagen" por las fotos reales de tus productos en tu repositorio
+        const GALERIA_MINUIT = [
+            { categoria: "Bases MDF", tab: "bases", titulo: "Base Basic Blanca · Logo Dorado Espejo", imagen: "https://via.placeholder.com/600/fdf0f4/e87b9e?text=Base+MDF+1" },
+            { categoria: "Bases MDF", tab: "bases", titulo: "Base Premium · Acabado Satinado", imagen: "https://via.placeholder.com/600/fdf0f4/e87b9e?text=Base+MDF+2" },
+            { categoria: "Cajas Pastel", tab: "cajas_pastel", titulo: "Caja Alta · Logo y Redes Sociales", imagen: "https://via.placeholder.com/600/fdf0f4/e87b9e?text=Caja+Pastel+1" },
+            { categoria: "Cajas Pastel", tab: "cajas_pastel", titulo: "Caja Petite · Personalizada", imagen: "https://via.placeholder.com/600/fdf0f4/e87b9e?text=Caja+Pastel+2" },
+            { categoria: "Cajas Cupcakes", tab: "cajas_cupcakes", titulo: "Caja 4 Cupcakes · Soporte Blanco", imagen: "https://via.placeholder.com/600/fdf0f4/e87b9e?text=Cupcakes+1" },
+            { categoria: "Cake Toppers", tab: "cake_toppers", titulo: "Topper Acrílico Dorado Espejo", imagen: "https://via.placeholder.com/600/fdf0f4/e87b9e?text=Topper+1" },
+            { categoria: "Chuli Box", tab: "chulo_box", titulo: "Chuli Box Personalizada", imagen: "https://via.placeholder.com/600/fdf0f4/e87b9e?text=Chuli+Box+1" }
+        ];
+
+        function renderizarGaleria(categoria = "Todas") {
+            const grid = document.getElementById("grid-galeria");
+            const filtradas = categoria === "Todas"
+                ? GALERIA_MINUIT
+                : GALERIA_MINUIT.filter(item => item.categoria === categoria);
+
+            grid.innerHTML = filtradas.map((item, idx) => `
+                <article class="obra-card" onclick="abrirLightbox('${item.imagen}', '${item.categoria}', '${item.titulo}', '${item.tab}')">
+                    <div class="obra-marco">
+                        <img src="${item.imagen}" alt="${item.titulo}" loading="lazy">
+                    </div>
+                    <div class="obra-pie">
+                        <span class="obra-cat">${item.categoria}</span>
+                        <h2 class="obra-titulo">${item.titulo}</h2>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function filtrarGaleria(categoria, btn) {
+            document.querySelectorAll(".btn-cat").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+            renderizarGaleria(categoria);
+        }
+
+        function abrirLightbox(img, cat, titulo, tab) {
+            document.getElementById("lb-imagen").src = img;
+            document.getElementById("lb-categoria").innerText = cat;
+            document.getElementById("lb-titulo").innerText = titulo;
+            document.getElementById("lb-btn-cotizar").href = `index.html?ir=pedir&tab=${tab}`;
+            document.getElementById("lightbox-galeria").classList.add("activo");
+        }
+
+        function cerrarLightbox() {
+            document.getElementById("lightbox-galeria").classList.remove("activo");
+        }
+
+        renderizarGaleria();
+    </script>
+</body>
+</html>
