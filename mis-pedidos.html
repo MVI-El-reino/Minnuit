@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" type="image/png" href="icon_min.png?v=4">
+    <link rel="apple-touch-icon" href="icon_min.png?v=4">
+    <meta name="theme-color" content="#ffb8d2">
+    <title>Mis Pedidos · Minuit Letters Design</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <style>
+        :root {
+            --rosa-brillante: #ffb8d2;
+            --rosa-acento: #FFA6C9;
+            --rosa-fuerte: #e87b9e;
+            --rosa-gradiente: linear-gradient(135deg, #FFA6C9 0%, #ffb8d2 100%);
+            --rosa-claro: #fdf0f4;
+            --rosa-superficie: #fff9fb;
+            --borde-suave: #f5dce4;
+            --texto-oscuro: #4a3b40;
+            --texto-secundario: #8f727c;
+            --blanco: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            touch-action: manipulation;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--rosa-claro);
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(255, 184, 210, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 88% 92%, rgba(255, 166, 201, 0.25) 0%, transparent 42%);
+            color: var(--texto-oscuro);
+            min-height: 100dvh;
+            padding: calc(16px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom));
+        }
+
+        .contenedor {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* Cabecera simétrica */
+        .top-bar {
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: 20px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            box-shadow: 0 10px 30px -12px rgba(232, 123, 158, 0.18);
+        }
+
+        .btn-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 34px;
+            padding: 0 13px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-decoration: none;
+            width: fit-content;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-nav.volver {
+            background: var(--rosa-superficie);
+            border: 1px solid var(--borde-suave);
+            color: var(--texto-oscuro);
+        }
+
+        .btn-nav.pedir {
+            justify-self: end;
+            background: var(--rosa-gradiente);
+            color: var(--blanco);
+            box-shadow: 0 4px 12px -3px rgba(255, 166, 201, 0.6);
+        }
+
+        .logo-mask {
+            width: 132px;
+            height: 46px;
+            background: var(--rosa-gradiente);
+            -webkit-mask: url("miniut.png") no-repeat center / contain;
+            mask: url("miniut.png") no-repeat center / contain;
+        }
+
+        /* Buscador de pedidos */
+        .buscador-card {
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: 22px;
+            padding: 22px 20px;
+            margin-bottom: 18px;
+            text-align: center;
+            box-shadow: 0 12px 32px -14px rgba(232, 123, 158, 0.16);
+        }
+
+        .buscador-card h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .buscador-card p {
+            font-size: 0.8rem;
+            color: var(--texto-secundario);
+            margin-bottom: 16px;
+        }
+
+        .form-consulta {
+            display: flex;
+            gap: 8px;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        .input-consulta {
+            flex: 1;
+            height: 44px;
+            padding: 0 16px;
+            border: 1.5px solid var(--borde-suave);
+            border-radius: 999px;
+            background: var(--rosa-superficie);
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            color: var(--texto-oscuro);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .input-consulta:focus {
+            border-color: var(--rosa-acento);
+            background: var(--blanco);
+        }
+
+        .btn-consultar {
+            height: 44px;
+            padding: 0 20px;
+            border: none;
+            border-radius: 999px;
+            background: var(--rosa-gradiente);
+            color: var(--blanco);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 6px 16px -4px rgba(255, 166, 201, 0.65);
+        }
+
+        /* Tarjetas de cada pedido */
+        .lista-pedidos {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .pedido-card {
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 0 8px 24px -10px rgba(232, 123, 158, 0.16);
+        }
+
+        .pedido-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--borde-suave);
+            margin-bottom: 14px;
+        }
+
+        .ticket-pill {
+            display: inline-block;
+            background: var(--rosa-claro);
+            border: 1px solid var(--borde-suave);
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .pedido-fecha {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--texto-secundario);
+            margin-top: 3px;
+        }
+
+        .badge-estado {
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .est-Pendiente { background: #fff6e5; color: #9c6b19; border: 1px solid #f6dfad; }
+        .est-EnProducción { background: #fdf0f6; color: #b8426c; border: 1px solid #f5c2d7; }
+        .est-Listo { background: #eef9f2; color: #247548; border: 1px solid #bfe6ce; }
+        .est-Entregado { background: #f4f1f3; color: #6b5b61; border: 1px solid #dfd6db; }
+
+        /* Barra visual de progreso de producción */
+        .stepper-taller {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .paso-item {
+            text-align: center;
+        }
+
+        .paso-barra {
+            height: 6px;
+            border-radius: 999px;
+            background: #f3e4e9;
+            margin-bottom: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .paso-item.activo .paso-barra {
+            background: var(--rosa-gradiente);
+        }
+
+        .paso-item span {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: #b398a1;
+            display: block;
+        }
+
+        .paso-item.activo span {
+            color: var(--texto-oscuro);
+        }
+
+        /* Lista de artículos dentro del pedido */
+        .articulos-resumen {
+            background: var(--rosa-superficie);
+            border: 1px solid var(--borde-suave);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            font-size: 0.79rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .art-linea {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .pedido-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pedido-total strong {
+            font-size: 1rem;
+            color: var(--texto-oscuro);
+        }
+
+        .pedido-total small {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--texto-secundario);
+        }
+
+        .btn-pdf-nota {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 34px;
+            padding: 0 14px;
+            border-radius: 999px;
+            background: var(--rosa-claro);
+            border: 1px solid var(--borde-suave);
+            color: var(--texto-oscuro);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .estado-vacio {
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: 20px;
+            padding: 38px 20px;
+            text-align: center;
+            color: var(--texto-secundario);
+            font-size: 0.84rem;
+        }
+
+        .cora-vacio {
+            width: 36px;
+            height: 33px;
+            margin: 0 auto 10px;
+            background: var(--rosa-brillante);
+            -webkit-mask: url("cora.png") no-repeat center / contain;
+            mask: url("cora.png") no-repeat center / contain;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <header class="top-bar">
+            <a href="index.html?vista=menu" class="btn-nav volver">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Inicio</span>
+            </a>
+            <div class="logo-mask" role="img" aria-label="Minuit"></div>
+            <a href="index.html?ir=pedir" class="btn-nav pedir">+ Nuevo Pedido</a>
+        </header>
+
+        <section class="buscador-card">
+            <h1>Mis Pedidos y Producción</h1>
+            <p>Consulta en tiempo real el avance de tus pedidos en nuestro taller.</p>
+            <form class="form-consulta" onsubmit="buscarPedidosCliente(event)">
+                <input type="text" id="input-busqueda-cliente" class="input-consulta" placeholder="Tu teléfono (10 dígitos) o ticket MIN-..." required>
+                <button type="submit" class="btn-consultar">Buscar</button>
+            </form>
+        </section>
+
+        <main id="contenedor-resultados" class="lista-pedidos">
+            <div class="estado-vacio">
+                <div class="cora-vacio"></div>
+                <p>Ingresa tu número telefónico de 10 dígitos o tu código de ticket para ver tus pedidos.</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB7X4u34sH2F9rmfSBvgVzOejK4TnCJ1MY",
+            authDomain: "minuit-a7053.firebaseapp.com",
+            projectId: "minuit-a7053",
+            storageBucket: "minuit-a7053.firebasestorage.app",
+            messagingSenderId: "326336600987",
+            appId: "1:326336600987:web:ab270c7cb2143719e21f3e"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        let unsubscribeActual = null;
+        const PASOS = ["Pendiente", "En Producción", "Listo", "Entregado"];
+
+        // Autocompletar con el teléfono guardado del cliente si ya hizo pedidos en este dispositivo
+        window.addEventListener("DOMContentLoaded", () => {
+            const telGuardado = localStorage.getItem("minuit_tel");
+            if (telGuardado) {
+                document.getElementById("input-busqueda-cliente").value = telGuardado;
+                consultarEnFirebase(telGuardado);
+            }
+        });
+
+        function buscarPedidosCliente(e) {
+            e.preventDefault();
+            const valor = document.getElementById("input-busqueda-cliente").value.trim();
+            if (!valor) return;
+            consultarEnFirebase(valor);
+        }
+
+        function consultarEnFirebase(criterio) {
+            const contenedor = document.getElementById("contenedor-resultados");
+            contenedor.innerHTML = `<div class="estado-vacio"><div class="cora-vacio"></div><p>Buscando tus pedidos en tiempo real...</p></div>`;
+
+            if (unsubscribeActual) unsubscribeActual();
+
+            const limpio = criterio.replace(/[\s\-().]/g, "").toUpperCase();
+            const esTicket = limpio.startsWith("MIN");
+
+            let consulta = esTicket
+                ? db.collection("pedidos").where("id", "==", criterio.trim().toUpperCase())
+                : db.collection("pedidos").where("cliente.telefono", "==", criterio.replace(/\D/g, ""));
+
+            unsubscribeActual = consulta.onSnapshot((snapshot) => {
+                if (snapshot.empty) {
+                    contenedor.innerHTML = `
+                        <div class="estado-vacio">
+                            <div class="cora-vacio" style="opacity:0.45;"></div>
+                            <p>No encontramos pedidos registrados con <strong>${criterio}</strong>.</p>
+                        </div>`;
+                    return;
+                }
+
+                const pedidos = [];
+                snapshot.forEach(doc => pedidos.push(doc.data()));
+                pedidos.sort((a, b) => (b.fecha?.toMillis?.() || 0) - (a.fecha?.toMillis?.() || 0));
+
+                contenedor.innerHTML = pedidos.map(p => renderizarTarjetaPedido(p)).join("");
+            });
+        }
+
+        function renderizarTarjetaPedido(p) {
+            const estado = p.estado || "Pendiente";
+            const indicePaso = Math.max(0, PASOS.indexOf(estado));
+            const claseEstado = `est-${estado.replace(/\s+/g, '')}`;
+            const fecha = p.fecha
+                ? new Date(p.fecha.toDate()).toLocaleDateString("es-MX", { day: '2-digit', month: 'short', year: 'numeric' })
+                : "Reciente";
+
+            const barraPasos = PASOS.map((paso, idx) => `
+                <div class="paso-item ${idx <= indicePaso ? 'activo' : ''}">
+                    <div class="paso-barra"></div>
+                    <span>${paso}</span>
+                </div>
+            `).join("");
+
+            const listaArticulos = (p.articulos || []).map(art => `
+                <div class="art-linea">
+                    <span><strong>${art.cantidad}×</strong> ${art.nombre}</span>
+                    <span>$${Number(art.subtotal || 0).toFixed(2)}</span>
+                </div>
+            `).join("");
+
+            const btnPdf = p.archivos_adjuntos?.pdfNota?.url
+                ? `<a href="${p.archivos_adjuntos.pdfNota.url}" target="_blank" rel="noopener" class="btn-pdf-nota">Ver Nota PDF</a>`
+                : ``;
+
+            return `
+                <article class="pedido-card">
+                    <div class="pedido-top">
+                        <div>
+                            <span class="ticket-pill">${p.id}</span>
+                            <span class="pedido-fecha">Fecha: ${fecha} · ${p.entrega?.metodo || "Taller"}</span>
+                        </div>
+                        <span class="badge-estado ${claseEstado}">${estado}</span>
+                    </div>
+
+                    <div class="stepper-taller">${barraPasos}</div>
+
+                    <div class="articulos-resumen">${listaArticulos}</div>
+
+                    <div class="pedido-bottom">
+                        <div class="pedido-total">
+                            <strong>${p.pago?.totalFinal || "$0.00"}</strong>
+                            <small>${p.pago?.metodo || ""}</small>
+                        </div>
+                        ${btnPdf}
+                    </div>
+                </article>
+            `;
+        }
+    </script>
+</body>
+</html>
