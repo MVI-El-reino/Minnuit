@@ -192,7 +192,7 @@ function inicializarTienda() {
     actualizarOpcionesTamanoPastel();
     inicializarBannerPWA();
     verificarEstadoAppFooter();
-    
+    controlarNavegacionInicial();
 
     // Eliminar la pantalla de bienvenida del DOM cuando termine su animación
     setTimeout(() => {
@@ -1818,6 +1818,50 @@ async function instalarDesdeFooter() {
 
     // 3. Otros navegadores móviles
     alert('📲 Para instalar la App:\n\nToca el menú del navegador (⋮) en la esquina superior derecha y elige "Instalar aplicación" o "Agregar a la pantalla principal".');
+}
+
+// ==========================================
+// CONTROL DE VENTANA DE BIENVENIDA
+// ==========================================
+function controlarNavegacionInicial() {
+    const params = new URLSearchParams(window.location.search);
+    const accion = params.get('ir');
+    const vista = params.get('vista');
+    const tab = params.get('tab');
+
+    const splash = document.getElementById('splash-screen');
+    const bienvenida = document.getElementById('pantalla-bienvenida');
+
+    // Si viene desde Galería o Mis Pedidos directo a cotizar
+    if (accion === 'pedir') {
+        if (splash) splash.remove();
+        if (bienvenida) bienvenida.classList.add('oculta');
+        if (tab && document.getElementById(tab)) {
+            document.querySelectorAll('.categoria-seccion').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('onclick')?.includes(tab)) btn.classList.add('active');
+            });
+            document.getElementById(tab).classList.add('active');
+        }
+        return;
+    }
+
+    // Si viene tocando "Inicio" desde otra página, salta el splash y muestra directo la bienvenida
+    if (vista === 'menu') {
+        if (splash) splash.remove();
+        if (bienvenida) bienvenida.classList.remove('oculta');
+    }
+}
+
+function entrarACotizador() {
+    const bienvenida = document.getElementById('pantalla-bienvenida');
+    if (bienvenida) bienvenida.classList.add('oculta');
+}
+
+function abrirPantallaBienvenida() {
+    const bienvenida = document.getElementById('pantalla-bienvenida');
+    if (bienvenida) bienvenida.classList.remove('oculta');
 }
 
 
