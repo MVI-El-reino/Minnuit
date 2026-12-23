@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- CONFIGURACIÓN APP NATIVA IPHONE Y ANDROID -->
+    <link rel="icon" type="image/png" href="icon_min.png?v=4">
+    <link rel="apple-touch-icon" href="icon_min.png?v=4">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Minuit">
+    <link rel="manifest" href="manifest.json?v=4">
+    <meta name="theme-color" content="#ffb8d2">
+
+    <title>Términos y Condiciones · Minuit Letters Design</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --rosa-brillante: #ffb8d2;
+            --rosa-acento: #FFA6C9;
+            --rosa-fuerte: #e87b9e;
+            --rosa-gradiente: linear-gradient(135deg, #FFA6C9 0%, #ffb8d2 100%);
+            --rosa-claro: #fdf0f4;
+            --rosa-superficie: #fff9fb;
+            --borde-suave: #f5dce4;
+            --texto-oscuro: #4a3b40;
+            --texto-secundario: #8f727c;
+            --blanco: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            touch-action: manipulation;
+            -webkit-text-size-adjust: 100%;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--rosa-claro);
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(255, 184, 210, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 88% 92%, rgba(255, 166, 201, 0.25) 0%, transparent 42%);
+            color: var(--texto-oscuro);
+            min-height: 100dvh;
+            padding: calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button, a {
+            touch-action: manipulation;
+        }
+
+        .contenedor {
+            max-width: 780px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Cabecera simétrica */
+        .top-bar {
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: 20px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 30px -12px rgba(232, 123, 158, 0.18);
+        }
+
+        .btn-nav {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            height: 36px;
+            padding: 0 13px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-decoration: none;
+            width: fit-content;
+            white-space: nowrap;
+        }
+
+        .btn-nav.volver {
+            background: var(--rosa-superficie);
+            border: 1px solid var(--borde-suave);
+            color: var(--texto-oscuro);
+        }
+
+        .btn-nav.pedir {
+            justify-self: end;
+            background: var(--rosa-gradiente);
+            color: var(--blanco);
+            box-shadow: 0 4px 12px -3px rgba(255, 166, 201, 0.6);
+        }
+
+        .logo-mask {
+            width: clamp(96px, 28vw, 132px);
+            height: 44px;
+            background: var(--rosa-gradiente);
+            -webkit-mask: url("miniut.png") no-repeat center / contain;
+            mask: url("miniut.png") no-repeat center / contain;
+        }
+
+        /* Encabezado editorial */
+        .hero-politicas {
+            text-align: center;
+            margin-bottom: 16px;
+            padding: 0 6px;
+        }
+
+        .hero-politicas h1 {
+            font-size: clamp(1.12rem, 4.2vw, 1.32rem);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .hero-politicas p {
+            font-size: 0.8rem;
+            color: var(--texto-secundario);
+            line-height: 1.45;
+        }
+
+        /* Navegación por secciones */
+        .menu-politicas {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 720px) {
+            .menu-politicas {
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scroll-snap-type: x proximity;
+                padding: 2px 2px 8px;
+                scrollbar-width: none;
+            }
+            .menu-politicas::-webkit-scrollbar {
+                display: none;
+            }
+        }
+
+        .tab-politica {
+            height: 38px;
+            padding: 0 15px;
+            border-radius: 999px;
+            border: 1px solid var(--borde-suave);
+            background: var(--blanco);
+            color: var(--texto-secundario);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.77rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            transition: all 0.2s ease;
+        }
+
+        .tab-politica.active {
+            background: var(--rosa-gradiente);
+            border-color: transparent;
+            color: var(--blanco);
+            box-shadow: 0 4px 12px -2px rgba(255, 166, 201, 0.55);
+        }
+
+        /* Tarjeta de cada sección */
+        .politica-seccion {
+            display: none;
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: 24px;
+            padding: clamp(20px, 4.5vw, 32px);
+            box-shadow: 0 14px 36px -14px rgba(232, 123, 158, 0.18);
+            animation: aparecer 0.25s ease;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .politica-seccion.active {
+            display: block;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .seccion-etiqueta {
+            display: inline-block;
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--rosa-fuerte);
+            background: var(--rosa-claro);
+            border: 1px solid var(--borde-suave);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .politica-seccion h2 {
+            font-size: clamp(1.1rem, 4vw, 1.32rem);
+            font-weight: 700;
+            color: var(--texto-oscuro);
+            margin-bottom: 6px;
+            line-height: 1.25;
+        }
+
+        .fecha-actualizacion {
+            font-size: 0.72rem;
+            color: var(--texto-secundario);
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px dashed var(--borde-suave);
+        }
+
+        .politica-seccion h3 {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--texto-oscuro);
+            margin: 20px 0 6px;
+        }
+
+        .politica-seccion p {
+            font-size: 0.85rem;
+            color: #5b4a50;
+            line-height: 1.65;
+            margin-bottom: 12px;
+        }
+
+        .politica-seccion ul {
+            margin: 6px 0 14px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .politica-seccion li {
+            font-size: 0.84rem;
+            color: #5b4a50;
+            line-height: 1.6;
+        }
+
+        .enlace-correo {
+            color: var(--rosa-fuerte);
+            font-weight: 600;
+            text-decoration: underline;
+            overflow-wrap: anywhere;
+        }
+
+        .nota-destacada {
+            background: var(--rosa-superficie);
+            border: 1px dashed var(--rosa-fuerte);
+            border-radius: 14px;
+            padding: 13px 15px;
+            margin: 14px 0;
+            font-size: 0.82rem;
+            color: var(--texto-oscuro);
+            line-height: 1.55;
+        }
+
+        .nota-destacada strong {
+            color: var(--rosa-fuerte);
+        }
+
+        /* Tarjetas de contacto */
+        .grid-contacto {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 580px) {
+            .grid-contacto {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card-dato {
+            background: var(--rosa-superficie);
+            border: 1px solid var(--borde-suave);
+            border-radius: 16px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+        }
+
+        .card-dato.ancho {
+            grid-column: 1 / -1;
+        }
+
+        .dato-titulo {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--rosa-fuerte);
+        }
+
+        .dato-valor {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--texto-oscuro);
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+        }
+
+        .dato-extra {
+            font-size: 0.77rem;
+            color: var(--texto-secundario);
+            line-height: 1.45;
+        }
+
+        .acciones-contacto {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .btn-accion {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 38px;
+            padding: 0 16px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-accion.primario {
+            background: var(--rosa-gradiente);
+            color: var(--blanco);
+            box-shadow: 0 5px 14px -4px rgba(255, 166, 201, 0.65);
+        }
+
+        .btn-accion.secundario {
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            color: var(--texto-oscuro);
+        }
+
+        /* Navegación inferior entre secciones */
+        .nav-pie-seccion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--borde-suave);
+        }
+
+        .btn-paso {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 36px;
+            padding: 0 14px;
+            border-radius: 999px;
+            background: var(--rosa-superficie);
+            border: 1px solid var(--borde-suave);
+            color: var(--texto-oscuro);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .pie-marca {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 0.72rem;
+            color: var(--texto-secundario);
+        }
+
+        .pie-marca-linea {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .cora-mini {
+            width: 13px;
+            height: 12px;
+            background: var(--rosa-brillante);
+            -webkit-mask: url("cora.png") no-repeat center / contain;
+            mask: url("cora.png") no-repeat center / contain;
+        }
+
+        @media (max-width: 360px) {
+            .top-bar {
+                padding: 10px 10px;
+            }
+            .btn-nav {
+                padding: 0 10px;
+                font-size: 0.71rem;
+                height: 34px;
+            }
+            .btn-accion {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <header class="top-bar">
+            <a href="index.html?vista=menu" class="btn-nav volver">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Inicio</span>
+            </a>
+            <div class="logo-mask" role="img" aria-label="Minuit Letters Design"></div>
+            <a href="index.html?ir=pedir" class="btn-nav pedir">Cotizar</a>
+        </header>
+
+        <section class="hero-politicas">
+            <h1>Términos y Condiciones</h1>
+            <p>Información clara sobre tus pedidos, envíos, cambios, privacidad y atención en Minuit Letters Design.</p>
+        </section>
+
+        <!-- MENÚ DE LAS 5 SECCIONES INDEPENDIENTES -->
+        <nav class="menu-politicas" aria-label="Secciones de términos y políticas">
+            <button type="button" class="tab-politica active" data-seccion="reembolso" onclick="mostrarSeccion('reembolso', true)">Política de reembolso</button>
+            <button type="button" class="tab-politica" data-seccion="privacidad" onclick="mostrarSeccion('privacidad', true)">Política de privacidad</button>
+            <button type="button" class="tab-politica" data-seccion="terminos" onclick="mostrarSeccion('terminos', true)">Términos del servicio</button>
+            <button type="button" class="tab-politica" data-seccion="envio" onclick="mostrarSeccion('envio', true)">Política de envío</button>
+            <button type="button" class="tab-politica" data-seccion="contacto" onclick="mostrarSeccion('contacto', true)">Información de contacto</button>
+        </nav>
+
+        <main>
+            <!-- =============================================
+                 1. POLÍTICA DE REEMBOLSO
+                 ============================================= -->
+            <article id="reembolso" class="politica-seccion active">
+                <span class="seccion-etiqueta">Sección 1 de 5</span>
+                <h2>Política de reembolso, cambios y devoluciones</h2>
+                <p class="fecha-actualizacion">Última actualización: diciembre de 2026</p>
+
+                <p>En <strong>Minuit Letters Design</strong> buscamos que cada compra sea una buena experiencia para tu marca. Por ello, las solicitudes de cambios, devoluciones y reembolsos se atenderán conforme a la <strong>Ley Federal de Protección al Consumidor (LFPC)</strong>.</p>
+
+                <h3>Entregas en taller y pedidos personalizados</h3>
+                <p>En compras entregadas directamente en nuestro taller o elaboradas sobre diseño personalizado (bases MDF, cajas con logotipo, redes sociales, colores o medidas específicas), no se aceptan cambios ni devoluciones por motivos de preferencia personal cuando el producto se encuentre en buen estado y corresponda con las características ofrecidas y confirmadas.</p>
+
+                <h3>Productos en promoción o descuento</h3>
+                <p>Los productos adquiridos en promoción, con descuento o en la sección de ofertas no tienen cambios por motivos de preferencia personal. Esta condición no limita el derecho del consumidor a presentar reclamaciones cuando el producto tenga defectos, no corresponda con lo ofrecido o se actualice algún supuesto previsto por la legislación.</p>
+
+                <h3>Productos dañados, defectuosos o diferentes</h3>
+                <p>Si recibes un producto dañado, defectuoso o diferente al que compraste, comunícate con nosotras para revisar tu caso y ofrecerte la solución que corresponda.</p>
+
+                <div class="nota-destacada">
+                    <strong>Recomendación de revisión:</strong> Te recomendamos reportar cualquier incidencia dentro de las <strong>primeras 48 horas</strong> posteriores a la recepción, con el propósito de facilitar su revisión. Este plazo es únicamente una recomendación y no limita los derechos que reconoce la ley.
+                </div>
+
+                <h3>¿Cómo atender tu solicitud?</h3>
+                <p>Para atender tu solicitud, puedes escribirnos al correo electrónico <a href="mailto:minuitletterdesign@gmail.com" class="enlace-correo">minuitletterdesign@gmail.com</a> (o también vía WhatsApp al <strong>221 583 6232</strong>) e incluir:</p>
+                <ul>
+                    <li>Tu número de pedido o ticket (ejemplo: <strong>MIN-XXXX</strong>).</li>
+                    <li>Una descripción de lo ocurrido.</li>
+                    <li>Cuando sea posible, fotografías o videos del producto.</li>
+                </ul>
+                <p>La falta de fotografías, videos o del empaque original no impedirá por sí misma el ejercicio de los derechos que correspondan.</p>
+
+                <div class="nav-pie-seccion">
+                    <span></span>
+                    <button type="button" class="btn-paso" onclick="mostrarSeccion('privacidad', true)">Política de privacidad ❯</button>
+                </div>
+            </article>
+
+            <!-- =============================================
+                 2. POLÍTICA DE PRIVACIDAD
+                 ============================================= -->
+            <article id="privacidad" class="politica-seccion">
+                <span class="seccion-etiqueta">Sección 2 de 5</span>
+                <h2>Política de privacidad</h2>
+                <p class="fecha-actualizacion">Última actualización: diciembre de 2026</p>
+
+                <p>En <strong>Minuit Letters Design</strong> respetamos y cuidamos tu información personal, tratándola de manera responsable y conforme a la legislación vigente en México en materia de protección de datos personales.</p>
+
+                <h3>Datos que recopilamos al cotizar o hacer un pedido</h3>
+                <ul>
+                    <li><strong>Datos de contacto y negocio:</strong> nombre completo, número telefónico, correo electrónico (opcional), nombre de tu marca y usuario de Instagram (opcional).</li>
+                    <li><strong>Datos de entrega:</strong> calle, número, colonia, código postal, ciudad, estado y referencias cuando solicitas envío nacional.</li>
+                    <li><strong>Archivos y referencias de diseño:</strong> logotipos, redes sociales y notas enviadas para personalizar tus productos.</li>
+                </ul>
+
+                <h3>¿Para qué utilizamos tus datos?</h3>
+                <ul>
+                    <li>Elaborar tu cotización, nota de pedido en PDF y dar seguimiento en tiempo real al avance de producción en el apartado <em>Mis pedidos</em>.</li>
+                    <li>Fabricar y personalizar tus bases MDF, cajas y empaques conforme a lo solicitado.</li>
+                    <li>Coordinar la entrega en taller o la generación de la guía de envío nacional.</li>
+                    <li>Emitir facturas fiscales cuando lo solicites (mediante la Constancia de Situación Fiscal que compartas directamente).</li>
+                </ul>
+
+                <h3>Guardado en tu dispositivo y resguardo en la nube</h3>
+                <p>Nuestra plataforma web guarda un borrador de tu carrito y tus datos básicos únicamente en la memoria local de tu navegador para que no tengas que escribirlos de nuevo en futuras compras. La información de tu pedido confirmado, el estado de elaboración, la nota PDF y tus archivos de logotipo se resguardan en servicios en la nube con fines exclusivamente operativos y de atención a tu compra.</p>
+
+                <div class="nota-destacada">
+                    <strong>No vendemos ni cedemos tus datos:</strong> Minuit Letters Design no comercializa tu información con terceros. Solo compartimos los datos estrictamente necesarios con la empresa de paquetería para realizar la entrega de tu pedido.
+                </div>
+
+                <h3>Tus derechos sobre tus datos</h3>
+                <p>En cualquier momento puedes borrar los datos autocompletados desde la configuración de tu navegador, o escribirnos a <a href="mailto:minuitletterdesign@gmail.com" class="enlace-correo">minuitletterdesign@gmail.com</a> (o vía WhatsApp al <strong>221 583 6232</strong>) para solicitar acceso, actualización o eliminación de los registros asociados a tus pedidos.</p>
+
+                <div class="nav-pie-seccion">
+                    <button type="button" class="btn-paso" onclick="mostrarSeccion('reembolso', true)">❮ Reembolso</button>
+                    <button type="button" class="btn-paso" onclick="mostrarSeccion('terminos', true)">Términos del servicio ❯</button>
+                </div>
+            </article>
+
+            <!-- =============================================
+                 3. TÉRMINOS DEL SERVICIO
+                 ============================================= -->
+            <article id="terminos" class="politica-seccion">
+                <span class="seccion-etiqueta">Sección 3 de 5</span>
+                <h2>Términos del servicio</h2>
+                <p class="fecha-actualizacion">Última actualización: diciembre de 2026</p>
+
+                <p>Al cotizar, agendar o confirmar un pedido a través de la plataforma web o canales oficiales de <strong>Minuit Letters Design</strong>, aceptas las siguientes condiciones de servicio:</p>
+
+                <h3>1. Precios, mínimos de compra y mayoreo</h3>
+                <ul>
+                    <li>Todos los precios mostrados en el cotizador están expresados en pesos mexicanos (MXN) y <strong>no incluyen IVA</strong>.</li>
+                    <li><strong>Bases MDF:</strong> mínimo de compra de 30 piezas (se pueden combinar tamaños y características).</li>
+                    <li><strong>Cajas para pastel y cupcakes:</strong> mínimo global de 30 piezas combinables entre sí (con mínimo de 5 piezas por modelo en cajas de cupcakes).</li>
+                    <li><strong>Chuli Box:</strong> mínimo de compra de 5 piezas.</li>
+                    <li>Los niveles de mayoreo en cajas para pastel se calculan automáticamente según el total de piezas acumuladas en tu pedido.</li>
+                </ul>
+
+                <h3>2. Confirmación y métodos de pago</h3>
+                <p>Para agendar tu pedido y dar inicio a la producción en taller se requiere el <strong>pago del monto total</strong>. Aceptamos:</p>
+                <ul>
+                    <li><strong>Transferencia bancaria</strong> (cuentas disponibles al generar tu nota de pedido).</li>
+                    <li><strong>Tarjeta de crédito</strong> mediante link de pago seguro de Mercado Pago enviado por WhatsApp.</li>
+                </ul>
+
+                <h3>3. Facturación</h3>
+                <p>Si requieres factura, selecciona la opción correspondiente antes de confirmar tu pedido; se agregará el <strong>16% de IVA</strong> sobre el subtotal aplicable. Al confirmar tu pedido deberás enviar tu <strong>Constancia de Situación Fiscal</strong> actualizada e indicar tu Uso de CFDI por WhatsApp o al correo <a href="mailto:minuitletterdesign@gmail.com" class="enlace-correo">minuitletterdesign@gmail.com</a>.</p>
+
+                <h3>4. Logotipos, vectorización y revisión técnica</h3>
+                <ul>
+                    <li>Los archivos enviados en formato <strong>PDF, EPS o AI</strong> están sujetos a revisión técnica. Si el archivo no está correctamente vectorizado, te contactaremos antes de iniciar producción.</li>
+                    <li>Si no cuentas con tu logotipo vectorizado, se aplica un <strong>cargo único de $500.00 MXN</strong> por servicio de vectorización profesional para todo el pedido.</li>
+                    <li>El archivo físico de tu logotipo se envía directamente por WhatsApp o al correo <a href="mailto:minuitletterdesign@gmail.com" class="enlace-correo">minuitletterdesign@gmail.com</a> al confirmar tu pedido (o adjuntando copia desde el cotizador).</li>
+                    <li>Es responsabilidad del cliente verificar que los nombres, teléfonos, redes sociales y observaciones escritas en la nota estén correctos antes de autorizar la fabricación.</li>
+                </ul>
+
+                <h3>5. Acabados y variaciones propias del material</h3>
+                <p>Debido a la naturaleza artesanal y a la configuración de cada pantalla, los colores de vinil, acrílico, MDF y acabados espejo pueden presentar ligeras variaciones de tono respecto a las fotografías de referencia publicadas en la galería o redes sociales.</p>
+
+                <h3>6. Uso del cotizador y disponibilidad</h3>
+                <p>Nos reservamos el derecho de actualizar precios, materiales, colores disponibles o condiciones comerciales en cualquier momento, respetando siempre los términos confirmados en pedidos que ya cuenten con pago acreditado.</p>
+
+                <div class="nav-pie-seccion">
+                    <button type="button" class="btn-paso" onclick="mostrarSeccion('privacidad', true)">❮ Privacidad</button>
+                    <button type="button" class="btn-paso" onclick="mostrarSeccion('envio', true)">Política de envío ❯</button>
+                </div>
+            </article>
+
+            <!-- =============================================
+                 4. POLÍTICA DE ENVÍO
+                 ============================================= -->
+            <article id="envio" class="politica-seccion">
+                <span class="seccion-etiqueta">Sección 4 de 5</span>
+                <h2>Política de envío y elaboración</h2>
+                <p class="fecha-actualizacion">Última actualización: diciembre de 2026</p>
+
+                <p>En <strong>Minuit Letters Design</strong> preparamos los pedidos una vez confirmado el pago total. Nuestros productos se fabrican y personalizan especialmente para tu marca.</p>
+
+                <h3>Tiempos de elaboración y traslado</h3>
+                <div class="nota-destacada">
+                    <strong>Tiempo de elaboración:</strong> de <strong>2 a 3 semanas</strong> dependiendo de la carga de trabajo vigente. Estos tiempos corresponden a la preparación y entrega del paquete a la paquetería — no al tiempo de traslado hasta el domicilio.
+                </div>
+                <p>Una vez entregado a paquetería, el tiempo estimado de traslado es de <strong>2 a 5 días hábiles adicionales</strong>, según tu ciudad o zona de cobertura.</p>
+
+                <h3>Envíos nacionales dentro de México</h3>
+                <ul>
+                    <li>Realizamos envíos nacionales dentro de México. Antes de finalizar la compra podrás consultar el costo base de envío (<strong>$300.00 MXN</strong>) y el tiempo estimado de entrega disponible para tu destino.</li>
+                    <li>Si al momento de generar tu guía la paquetería indica un costo excedente por <strong>zona extendida o sobrepeso</strong>, te lo notificaremos antes de despachar tu paquete.</li>
+                    <li>Una vez despachado el pedido, recibirás la información de rastreo para consultar su recorrido.</li>
+                </ul>
+
+                <h3>Recolección en taller o envío por app (Uber / Didi)</h3>
+                <p>Si eliges recoger tu pedido en nuestro taller ubicado en Cuautlancingo, Puebla, o enviar un servicio de recolección por tu cuenta, no aplica costo de envío. El día y horario exacto de entrega se confirma previamente por WhatsApp una vez que tu pedido cambie a estatus <strong>Listo</strong> en <em>Mis pedidos</em>.</p>
+
+                <h3>Responsabilidad sobre la dirección de entrega</h3>
+                <p>Es responsabilidad del cliente proporcionar una dirección completa y correcta, así como los datos de contacto necesarios para realizar la entrega. Si la dirección proporcionada es incorrecta o insuficiente y esto ocasiona que el paquete sea devuelto, nos comunicaremos contigo para confirmar los datos y coordinar un nuevo envío. Cuando la devolución sea atribuible a información incorrecta proporcionada por el cliente, podrán cobrarse los costos adicionales de reenvío, los cuales serán informados antes de realizarlo.</p>
+                <p>Para cualquier duda sobre tu envío o número de guía, escríbenos a <a href="mailto:minuitletterdesign@gmail.com" class="enlace-correo">minuitletterdesign@gmail.com</a> o por WhatsApp al <strong>221 583 6232</strong>.</p>
+
+                <div class="nav-pie-seccion">
+                    <button type="button" class="btn-paso" onclick="mostrarSeccion('terminos', true)">❮ Términos</button>
+                    <button type="button" class="btn-paso" onclick="mostrarSeccion('contacto', true)">Información de contacto ❯</button>
+                </div>
+            </article>
+
+            <!-- =============================================
+                 5. INFORMACIÓN DE CONTACTO
+                 ============================================= -->
+            <article id="contacto" class="politica-seccion">
+                <span class="seccion-etiqueta">Sección 5 de 5</span>
+                <h2>Información de contacto</h2>
+                <p class="fecha-actualizacion">Canales oficiales de atención, pedidos, facturación y solicitudes</p>
+
+                <p>Si tienes dudas sobre algún producto, el estado de tu pedido, envíos nacionales, cambios o privacidad, comunícate con <strong>Minuit Letters Design</strong> por cualquiera de nuestros medios oficiales:</p>
+
+                <div class="grid-contacto">
+                    <div class="card-dato">
+                        <span class="dato-titulo">Nombre comercial</span>
+                        <span class="dato-valor">Minuit Letters Design</span>
+                        <span class="dato-extra">Bases MDF, cajas personalizadas y artículos para repostería.</span>
+                    </div>
+
+                    <div class="card-dato">
+                        <span class="dato-titulo">Número de teléfono / WhatsApp</span>
+                        <span class="dato-valor">221 583 6232</span>
+                        <span class="dato-extra">Atención directa para cotizaciones, archivos de logotipo y confirmaciones.</span>
+                        <div class="acciones-contacto">
+                            <a href="https://wa.me/522215836232" target="_blank" rel="noopener" class="btn-accion primario">Abrir WhatsApp</a>
+                        </div>
+                    </div>
+
+                    <div class="card-dato ancho">
+                        <span class="dato-titulo">Correo electrónico</span>
+                        <span class="dato-valor"><a href="mailto:minuitletterdesign@gmail.com" class="enlace-correo">minuitletterdesign@gmail.com</a></span>
+                        <span class="dato-extra">Medio oficial para solicitudes de cambios, devoluciones, reembolsos, facturación, envío y protección de datos.</span>
+                        <div class="acciones-contacto">
+                            <a href="mailto:minuitletterdesign@gmail.com" class="btn-accion secundario">Enviar correo</a>
+                        </div>
+                    </div>
+
+                    <div class="card-dato ancho">
+                        <span class="dato-titulo">Dirección física (taller)</span>
+                        <span class="dato-valor">Calle Evenecer S/N, 72706 Cuautlancingo, Puebla</span>
+                        <span class="dato-extra">El día y horario de recolección en taller se confirma previamente por WhatsApp.</span>
+                        <div class="acciones-contacto">
+                            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=19.0848294,-98.2901741" target="_blank" rel="noopener" class="btn-accion secundario">Cómo llegar (Google Maps)</a>
+                        </div>
+                    </div>
+
+                    <div class="card-dato ancho">
+                        <span class="dato-titulo">Redes sociales oficiales</span>
+                        <span class="dato-extra">WhatsApp: <strong>221 583 6232</strong> · Instagram: <strong>minuit.lettersdesign</strong> · TikTok y Facebook: <strong>Minuit Letters Design</strong></span>
+                        <div class="acciones-contacto">
+                            <a href="https://www.instagram.com/minuit.lettersdesign/?hl=es" target="_blank" rel="noopener" class="btn-accion secundario">Instagram</a>
+                            <a href="https://www.facebook.com/minuitlettersdesign/?locale=es_LA" target="_blank" rel="noopener" class="btn-accion secundario">Facebook</a>
+                            <a href="https://www.tiktok.com/@minuitlettersdesign?_r=1&amp;_t=ZS-9BGvNXG5e1y" target="_blank" rel="noopener" class="btn-accion secundario">TikTok</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nota-destacada">
+                    <strong>Consulta el avance de tu pedido:</strong> También puedes revisar en tiempo real el estatus de fabricación desde <a href="mis-pedidos.html" class="enlace-correo">Mis pedidos</a> usando tu número telefónico o tu ticket <strong>MIN-XXXX</strong>.
+                </div>
+
+                <div class="nav-pie-seccion">
+                    <button type="button" class="btn-paso" onclick="mostrarSeccion('envio', true)">❮ Política de envío</button>
+                    <a href="index.html?ir=pedir" class="btn-accion primario">Ir a hacer pedido</a>
+                </div>
+            </article>
+        </main>
+
+        <footer class="pie-marca">
+            <span class="pie-marca-linea">
+                <span class="cora-mini"></span>
+                <span>© 2026 Minuit Letters Design. Todos los derechos reservados.</span>
+            </span>
+        </footer>
+    </div>
+
+    <script>
+        // Bloqueo total de gestos de zoom (pinch-to-zoom) en iPhone Safari
+        ['gesturestart', 'gesturechange', 'gestureend'].forEach(evento => {
+            document.addEventListener(evento, (e) => e.preventDefault(), { passive: false });
+        });
+
+        const SECCIONES_VALIDAS = ['reembolso', 'privacidad', 'terminos', 'envio', 'contacto'];
+
+        function mostrarSeccion(id, actualizarHash = false) {
+            const destino = SECCIONES_VALIDAS.includes(id) ? id : 'reembolso';
+
+            document.querySelectorAll('.politica-seccion').forEach(sec => {
+                sec.classList.toggle('active', sec.id === destino);
+            });
+
+            document.querySelectorAll('.tab-politica').forEach(btn => {
+                const activo = btn.dataset.seccion === destino;
+                btn.classList.toggle('active', activo);
+                if (activo) {
+                    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+            });
+
+            if (actualizarHash) {
+                history.replaceState(null, '', '#' + destino);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function leerHashInicial() {
+            const hash = window.location.hash.replace('#', '').toLowerCase();
+            mostrarSeccion(hash || 'reembolso', false);
+        }
+
+        window.addEventListener('DOMContentLoaded', leerHashInicial);
+        window.addEventListener('hashchange', leerHashInicial);
+    </script>
+</body>
+</html>
