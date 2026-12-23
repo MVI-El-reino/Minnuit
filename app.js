@@ -1863,5 +1863,17 @@ function abrirPantallaBienvenida() {
     const bienvenida = document.getElementById('pantalla-bienvenida');
     if (bienvenida) bienvenida.classList.remove('oculta');
 }
+function toggleMenuPoliticas(e) {
+    e.stopPropagation();
+    const menu = document.getElementById('menu-desplegable-politicas');
+    if (menu) menu.classList.toggle('abierto');
+}
+
+document.addEventListener('click', (e) => {
+    const menu = document.getElementById('menu-desplegable-politicas');
+    if (menu && !e.target.closest('.legales-menu-wrapper')) {
+        menu.classList.remove('abierto');
+    }
+});
 
 
