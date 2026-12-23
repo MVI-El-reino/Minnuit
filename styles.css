@@ -1606,3 +1606,77 @@ body { padding-bottom: 100px; }
     50%  { stroke-dashoffset: 0; }
     100% { stroke-dashoffset: -300; }
 }
+/*politicas*/
+.legales-menu-wrapper {
+    position: relative;
+    display: inline-block;
+    margin: 8px 0 6px;
+}
+
+.btn-trigger-politicas {
+    background: none;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    color: #8f727c;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 6px 10px;
+    touch-action: manipulation;
+}
+
+.dropdown-politicas {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid #f5dce4;
+    border-radius: 14px;
+    padding: 8px 0;
+    box-shadow: 0 14px 36px rgba(74, 59, 64, 0.16);
+    z-index: 200;
+    text-align: left;
+}
+
+.dropdown-politicas.abierto {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-politicas a {
+    padding: 11px 18px;
+    font-size: 0.85rem;
+    color: #4a3b40;
+    text-decoration: none;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.dropdown-politicas a:hover,
+.dropdown-politicas a:active {
+    background: #fdf0f4;
+    color: #e87b9e;
+}
+.legales-enlace-pie {
+    margin: 10px 0 6px;
+    text-align: center;
+}
+
+.link-terminos-pie {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #8f727c;
+    text-decoration: underline;
+    padding: 8px 12px;
+    display: inline-block;
+    touch-action: manipulation;
+}
+
+.link-terminos-pie:hover,
+.link-terminos-pie:active {
+    color: #e87b9e;
+}
+
