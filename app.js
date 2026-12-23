@@ -1875,5 +1875,8 @@ document.addEventListener('click', (e) => {
         menu.classList.remove('abierto');
     }
 });
+function mostrarTerminosEnvio() {
+    window.location.href = 'politicas.html#envio';
+}
 
 
