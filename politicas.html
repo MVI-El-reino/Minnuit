@@ -138,53 +138,87 @@
             line-height: 1.45;
         }
 
-        /* Navegación por secciones */
-        .menu-politicas {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
-        }
+        /* Navegación por secciones en una sola fila deslizable */
+.barra-secciones-wrap {
+    position: relative;
+    margin-bottom: 18px;
+}
 
-        @media (max-width: 720px) {
-            .menu-politicas {
-                justify-content: flex-start;
-                flex-wrap: nowrap;
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-                scroll-snap-type: x proximity;
-                padding: 2px 2px 8px;
-                scrollbar-width: none;
-            }
-            .menu-politicas::-webkit-scrollbar {
-                display: none;
-            }
-        }
+.menu-politicas {
+    display: flex;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 4px;
+    scrollbar-width: none;
+}
 
-        .tab-politica {
-            height: 38px;
-            padding: 0 15px;
-            border-radius: 999px;
-            border: 1px solid var(--borde-suave);
-            background: var(--blanco);
-            color: var(--texto-secundario);
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.77rem;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            flex-shrink: 0;
-            scroll-snap-align: start;
-            transition: all 0.2s ease;
-        }
+.menu-politicas::-webkit-scrollbar {
+    display: none;
+}
 
-        .tab-politica.active {
-            background: var(--rosa-gradiente);
-            border-color: transparent;
-            color: var(--blanco);
-            box-shadow: 0 4px 12px -2px rgba(255, 166, 201, 0.55);
-        }
+.barra-secciones-wrap.tiene-scroll .menu-politicas {
+    justify-content: flex-start;
+    padding-right: 48px;
+}
+
+/* Degradado y botón flotante sobre la orilla derecha */
+.flecha-secciones-fade {
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 64px;
+    align-items: center;
+    justify-content: flex-end;
+    background: linear-gradient(to left, #fdf0f4 54%, rgba(253, 240, 244, 0) 100%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.barra-secciones-wrap.tiene-scroll .flecha-secciones-fade {
+    display: flex;
+}
+
+.btn-flecha-barra {
+    pointer-events: auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--borde-suave);
+    background: var(--blanco);
+    color: var(--rosa-fuerte);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 16px -4px rgba(232, 123, 158, 0.36);
+    touch-action: manipulation;
+    transition: transform 0.16s ease, box-shadow 0.2s ease;
+}
+
+.btn-flecha-barra:active {
+    transform: scale(0.92);
+}
+
+.btn-flecha-barra svg {
+    transition: transform 0.28s ease;
+    animation: pulsoFlechaDerecha 1.8s ease-in-out infinite;
+}
+
+.btn-flecha-barra.al-final svg {
+    animation: none;
+    transform: rotate(180deg);
+}
+
+@keyframes pulsoFlechaDerecha {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(2.5px); }
+}
+
 
         /* Tarjeta de cada sección */
         .politica-seccion {
@@ -451,14 +485,23 @@
             <p>Información clara sobre tus pedidos, envíos, cambios, privacidad y atención en Minuit Letters Design.</p>
         </section>
 
-        <!-- MENÚ DE LAS 5 SECCIONES INDEPENDIENTES -->
-        <nav class="menu-politicas" aria-label="Secciones de términos y políticas">
-            <button type="button" class="tab-politica active" data-seccion="reembolso" onclick="mostrarSeccion('reembolso', true)">Política de reembolso</button>
-            <button type="button" class="tab-politica" data-seccion="privacidad" onclick="mostrarSeccion('privacidad', true)">Política de privacidad</button>
-            <button type="button" class="tab-politica" data-seccion="terminos" onclick="mostrarSeccion('terminos', true)">Términos del servicio</button>
-            <button type="button" class="tab-politica" data-seccion="envio" onclick="mostrarSeccion('envio', true)">Política de envío</button>
-            <button type="button" class="tab-politica" data-seccion="contacto" onclick="mostrarSeccion('contacto', true)">Información de contacto</button>
-        </nav>
+        <!-- MENÚ DE LAS 5 SECCIONES INDEPENDIENTES CON FLECHA -->
+<div id="barra-secciones-wrap" class="barra-secciones-wrap">
+    <nav id="menu-politicas" class="menu-politicas" aria-label="Secciones de términos y políticas">
+        <button type="button" class="tab-politica active" data-seccion="reembolso" onclick="mostrarSeccion('reembolso', true)">Política de reembolso</button>
+        <button type="button" class="tab-politica" data-seccion="privacidad" onclick="mostrarSeccion('privacidad', true)">Política de privacidad</button>
+        <button type="button" class="tab-politica" data-seccion="terminos" onclick="mostrarSeccion('terminos', true)">Términos del servicio</button>
+        <button type="button" class="tab-politica" data-seccion="envio" onclick="mostrarSeccion('envio', true)">Política de envío</button>
+        <button type="button" class="tab-politica" data-seccion="contacto" onclick="mostrarSeccion('contacto', true)">Información de contacto</button>
+    </nav>
+
+    <div class="flecha-secciones-fade">
+        <button type="button" id="btn-flecha-secciones" class="btn-flecha-barra" onclick="deslizarBarraSecciones()" aria-label="Deslizar a más secciones">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+    </div>
+</div>
+
 
         <main>
             <!-- =============================================
@@ -726,12 +769,60 @@
                 history.replaceState(null, '', '#' + destino);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
+            setTimeout(actualizarFlechaBarra, 320);
         }
 
         function leerHashInicial() {
             const hash = window.location.hash.replace('#', '').toLowerCase();
             mostrarSeccion(hash || 'reembolso', false);
         }
+        function actualizarFlechaBarra() {
+    const wrap = document.getElementById('barra-secciones-wrap');
+    const nav = document.getElementById('menu-politicas');
+    const btn = document.getElementById('btn-flecha-secciones');
+    if (!wrap || !nav || !btn) return;
+
+    const estabaActivo = wrap.classList.contains('tiene-scroll');
+    const anchoExtra = estabaActivo ? 44 : 0; // diferencia entre padding-right: 48px y 4px
+    const hayOverflow = (nav.scrollWidth - anchoExtra) > (nav.clientWidth + 4);
+
+    wrap.classList.toggle('tiene-scroll', hayOverflow);
+    if (!hayOverflow) return;
+
+    const maxScroll = nav.scrollWidth - nav.clientWidth;
+    const alFinal = nav.scrollLeft >= maxScroll - 6;
+
+    btn.classList.toggle('al-final', alFinal);
+    btn.setAttribute(
+        'aria-label',
+        alFinal ? 'Volver al inicio de las secciones' : 'Deslizar a más secciones'
+    );
+}
+
+function deslizarBarraSecciones() {
+    const nav = document.getElementById('menu-politicas');
+    if (!nav) return;
+
+    const maxScroll = nav.scrollWidth - nav.clientWidth;
+    if (nav.scrollLeft >= maxScroll - 6) {
+        nav.scrollTo({ left: 0, behavior: 'smooth' });
+    } else {
+        const paso = Math.max(Math.round(nav.clientWidth * 0.7), 160);
+        nav.scrollBy({ left: paso, behavior: 'smooth' });
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.getElementById('menu-politicas');
+    if (nav) nav.addEventListener('scroll', actualizarFlechaBarra, { passive: true });
+    actualizarFlechaBarra();
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(actualizarFlechaBarra);
+    }
+});
+
+window.addEventListener('resize', actualizarFlechaBarra);
+
 
         window.addEventListener('DOMContentLoaded', leerHashInicial);
         window.addEventListener('hashchange', leerHashInicial);
