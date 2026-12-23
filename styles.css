@@ -1679,4 +1679,16 @@ body { padding-bottom: 100px; }
 .link-terminos-pie:active {
     color: #e87b9e;
 }
+.legales-links a {
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: color 0.18s ease;
+}
+
+.legales-links a:hover,
+.legales-links a:active {
+    color: #e87b9e;
+}
 
